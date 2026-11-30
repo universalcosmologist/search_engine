@@ -1,0 +1,30 @@
+{
+  "label": "",
+  "when": "2026-11-29T08:06:47.336Z",
+  "rows": [
+    {
+      "name": "david",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "kid under anesthesia asks dad if this is real life video",
+        "dad films sleepy child in car after dental surgery video",
+        "child still under anesthesia asks about reality while being filmed video",
+        "post‑dental surgery kid in car asks dad real life video"
+      ],
+      "link": "other+",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=6LuOU3GSngM",
+      "topSubjects": [
+        "10 David After Dentist (viral video)",
+        "4 Unnamed: mother recounts wisdom teeth drive home (A Thrifty Mom)",
+        "3 Unnamed: boy talks nonsense after waking up from anesthesia (Facebook)",
+        "2 Unnamed: patient Mark Clayton III makes lewd suggestion under anesthesia (Daily Mail)",
+        "2 Unnamed: boy under anesthesia sets a record (Lubviral)"
+      ],
+      "seconds": 35
+    }
+  ]
+}

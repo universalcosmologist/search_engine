@@ -1,0 +1,148 @@
+{
+  "label": "step 2 duplicates",
+  "when": "2026-11-29T09:18:43.446Z",
+  "rows": [
+    {
+      "name": "suez#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "huge cargo ship stuck sideways canal world trade blocked week article",
+        "tiny digger photo tries freeing stuck canal ship article",
+        "world trade halted a week after cargo ship canal blockage article",
+        "photos of tiny digger and jokes on canal ship incident article"
+      ],
+      "link": "-",
+      "score": 9,
+      "returnedUrl": "https://www.bbc.com/news/world-middle-east-56505413",
+      "topSubjects": [
+        "9 Ever Given blockage (Suez Canal, March 2021)",
+        "7 Excavator Digging Out Suez Canal Ship meme"
+      ],
+      "seconds": 46
+    },
+    {
+      "name": "suez#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "huge cargo ship stuck sideways canal trade halted week article",
+        "photo of tiny digger trying free stuck canal ship article",
+        "jokes about blockage that halted global trade article",
+        "event occurred few years ago canal ship blockage article"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://porteconomicsmanagement.org/pemp/contents/part10/port-resilience/suez-canal-blockage-2021",
+      "topSubjects": [
+        "10 Ever Given blockage (Suez Canal, March 2021)",
+        "7 Excavator Digging Out Suez Canal Ship | Know Your Meme",
+        "7 'Tiny' excavator freeing huge ship stuck in Suez Canal prompts meme fest | Trending",
+        "4.5 Egypt's Suez Canal blocked by huge container ship"
+      ],
+      "seconds": 55
+    },
+    {
+      "name": "david#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 3,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "kid in back of car after dental surgery video",
+        "child asks dad 'was this real life' after anesthesia video",
+        "father filming child who just had dental surgery video"
+      ],
+      "link": "other+",
+      "score": 10,
+      "returnedUrl": "https://www.instagram.com/reel/DYSBBOWAWB4?hl=en",
+      "topSubjects": [
+        "10 David After Dentist",
+        "5 Teen After Dental Surgery Cries",
+        "4.5 Woman Orders Food at Pharmacy",
+        "3 Teen Asks Dad for Laser Eyes",
+        "2 Boy Falls Asleep Eating Ice Cream"
+      ],
+      "seconds": 102
+    },
+    {
+      "name": "david#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 3,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "kid under anesthesia asks dad 'is this real life' video",
+        "child post dental surgery confused in car video",
+        "little kid in car after dental procedure asks if life real video"
+      ],
+      "link": "ok",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=txqiwrbYGrs",
+      "topSubjects": [
+        "10 David After Dentist (viral video)",
+        "4.5 Unnamed: anesthesia funny video with surprising family reveal (1067theeagle)",
+        "4 Unnamed: dad films son under anesthesia (YouTube)",
+        "2 Unnamed: dad films son under anesthesia (Stirred Up Facebook)",
+        "2 Unnamed: father films son after surgery (Hefty.co)"
+      ],
+      "seconds": 63
+    },
+    {
+      "name": "serial#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "1990s Baltimore high school girl murder podcast episode",
+        "host doubts convicted ex‑boyfriend committed Baltimore murder podcast episode",
+        "episode features extensive discussion of payphone and Best Buy podcast episode",
+        "podcast about ex‑boyfriend conviction and possible innocence podcast episode"
+      ],
+      "link": "-",
+      "score": 9,
+      "returnedUrl": "https://genius.com/Serial-podcast-episode-7-the-opposite-of-the-prosecution-annotated",
+      "topSubjects": [
+        "9 Serial Podcast – Episode 7: The Opposite of the Prosecution",
+        "8 Serial (podcast)",
+        "6.5 Act One - This American Life"
+      ],
+      "seconds": 79
+    },
+    {
+      "name": "serial#2",
+      "stage": "ERROR",
+      "error": "GROUP failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196234, Requested 7160. Please try again in 24m26.207999999s. Need more tokens? Upgrade to Dev Tier today at https://",
+      "seconds": 79
+    },
+    {
+      "name": "carr-article#1",
+      "stage": "ERROR",
+      "error": "PLAN failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197129, Requested 3146. Please try again in 1m58.8s. Need more tokens? Upgrade to Dev Tier today at https://console.gr",
+      "seconds": 62
+    },
+    {
+      "name": "carr-article#2",
+      "stage": "ERROR",
+      "error": "PLAN failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198104, Requested 3150. Please try again in 9m1.728s. Need more tokens? Upgrade to Dev Tier today at https://console.g",
+      "seconds": 62
+    },
+    {
+      "name": "movie#1",
+      "stage": "ERROR",
+      "error": "PLAN failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199083, Requested 3287. Please try again in 17m3.839999999s. Need more tokens? Upgrade to Dev Tier today at https://co",
+      "seconds": 92
+    },
+    {
+      "name": "movie#2",
+      "stage": "ERROR",
+      "error": "PLAN failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199861, Requested 2393. Please try again in 16m13.728s. Need more tokens? Upgrade to Dev Tier today at https://console",
+      "seconds": 122
+    }
+  ]
+}

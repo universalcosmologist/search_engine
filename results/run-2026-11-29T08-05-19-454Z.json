@@ -1,0 +1,28 @@
+{
+  "label": "",
+  "when": "2026-11-29T08:05:19.456Z",
+  "rows": [
+    {
+      "name": "david",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "kid in back seat after dental surgery asks dad real life video",
+        "What does the kid say about reality after dental surgery video",
+        "anesthetized kid asks dad if life real while filming video",
+        "dad filming back seat conversation about reality after dental procedure video"
+      ],
+      "link": "other+",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=6LuOU3GSngM",
+      "topSubjects": [
+        "10 David After Dentist (viral video, 2008/2009)",
+        "1 Unnamed: father films son after surgery",
+        "1 Unnamed: dramatic kid asks doctor if he’s dying"
+      ],
+      "seconds": 32
+    }
+  ]
+}

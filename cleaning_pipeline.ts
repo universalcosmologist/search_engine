@@ -1,0 +1,214 @@
+//it has all the helper functions for removal of the type 1 and type 2 and type 3 dupplicates 
+// ---------- Duplicate removal (type 1: same page, type 2: same content) ----------
+
+import { z } from 'zod';
+import { type Candidate, type Deduped, type Group,  GroupSchema, type Raw ,type TextLike} from './schema.ts';
+
+const TRACKING_PARAMS = new Set([
+  'fbclid', 'gclid', 'igshid', 'mc_cid', 'mc_eid', 'ref', 'ref_src',
+  'feature', 'si', 'pp', 'vl', 'xstg', 'cmpid', 'spm',
+]);
+
+function countSources(members: Candidate[]): number {
+  const independent: Candidate[] = [];
+  for (const m of members) {
+    const isCopy = independent.some(k => sourceKey(k.url) === sourceKey(m.url) || isNearDuplicate(k, m));
+    if (!isCopy) independent.push(m);
+  }
+  return independent.length;
+}
+// Type 1: reduce a URL to an identity, so different spellings of one page match
+export const canonicalUrl=(raw: string): string => {
+  try {
+    const u = new URL(raw.trim());
+    const host = u.hostname.toLowerCase().replace(/^(www|m|mobile|amp|old|np)\./, '');
+
+    // YouTube: the video id is the identity, everything else is noise
+    if (host === 'youtu.be') {
+      const id = u.pathname.slice(1).split('/')[0];
+      if (id) return `youtube:${id}`;
+    }
+    if (host === 'youtube.com' || host === 'music.youtube.com') {
+      const v = u.searchParams.get('v');
+      if (v) return `youtube:${v}`;
+      const m = u.pathname.match(/^\/(shorts|embed|live)\/([\w-]+)/);
+      if (m) return `youtube:${m[2]}`;
+    }
+
+    // Everything else: drop tracking params, fragment, trailing slash, /amp
+    const params = [...u.searchParams.entries()]
+      .filter(([k]) => !k.toLowerCase().startsWith('utm_') && !TRACKING_PARAMS.has(k.toLowerCase()))
+      .sort(([a], [b]) => a.localeCompare(b));
+    const query = params.map(([k, v]) => `${k}=${v}`).join('&');
+    const path = u.pathname.replace(/\/amp\/?$/, '').replace(/\/+$/, '') || '/';
+    return host + path + (query ? `?${query}` : '');
+  } catch {
+    return raw.trim().toLowerCase();
+  }
+}
+
+// Type 2 helpers: compare word sets, ignoring punctuation, case and emoji
+export const tokens=(text: string): Set<string> => {
+  return new Set(
+    text.toLowerCase()
+      .normalize('NFKD')
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .split(/\s+/)
+      .filter(Boolean),
+  );
+}
+
+export const jaccard=(a: Set<string>, b: Set<string>): number => {
+  if (a.size === 0 || b.size === 0) return 0;
+  let inter = 0;
+  for (const t of a) if (b.has(t)) inter++;
+  return inter / (a.size + b.size - inter);
+}
+
+export const years=(text: string): Set<string> => {
+  return new Set(text.match(/\b(19|20)\d{2}\b/g) ?? []);
+}
+
+// Lowercase, letters and digits only, single spaces
+function normText(s: string): string {
+  return s.toLowerCase().normalize('NFKD')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+
+export const isNearDuplicate=(a: TextLike, b: TextLike): boolean => {
+  const titleSim = jaccard(tokens(a.title), tokens(b.title));
+
+  // Same text under a different address is a copy, even when the site name in the title differs.
+  // Short texts (error pages, login walls) are ignored, and the titles must still be somewhat alike.
+  const na = normText(a.text).slice(0, 300);
+  const nb = normText(b.text).slice(0, 300);
+  if (na.length >= 150 && na === nb && titleSim >= 0.3) return true;
+
+  // Both titles name a year and the years differ: a remake or a different event, keep both
+  const ya = years(a.title), yb = years(b.title);
+  if (ya.size && yb.size && ![...ya].some(y => yb.has(y))) return false;
+
+  if (titleSim >= 0.85) return true;
+  const snippetSim = jaccard(tokens(a.text.slice(0, 600)), tokens(b.text.slice(0, 600)));
+  return titleSim >= 0.6 && snippetSim >= 0.7;
+}
+
+export const dedupe = (raws: Raw[]): Deduped[] => {
+  const kept: Deduped[] = [];
+  const byCanon = new Map<string, Deduped>();
+
+  for (const r of raws) {
+    const key = canonicalUrl(r.url);
+
+    // Type 1: same page under a different address
+    const same = byCanon.get(key);
+    if (same) {
+      console.log(`[DEDUPE type1] "${r.title}" is the same page as "${same.title}"`);
+      same.foundBy.add(r.queryIdx);
+      same.alsoAt.push(r.url);
+      continue;
+    }
+
+    // Type 2: different address, near-identical content
+    const twin = kept.find(k => isNearDuplicate(k, r));
+    if (twin) {
+      console.log(`[DEDUPE type2] "${r.title}" looks like a copy of "${twin.title}"`);
+      twin.foundBy.add(r.queryIdx);
+      twin.alsoAt.push(r.url);
+      byCanon.set(key, twin);
+      continue;
+    }
+
+    const best = kept.reduce((m, k) => Math.max(m, jaccard(tokens(k.title), tokens(r.title))), 0);
+    if (best >= 0.4) console.log(`[DEDUPE near-miss] ${best.toFixed(2)} "${r.title}"`);
+
+    const entry: Deduped = { ...r, foundBy: new Set<number>([r.queryIdx]), alsoAt: [] };
+    kept.push(entry);
+    byCanon.set(key, entry);
+  }
+  return kept;
+};
+
+// ---------- Type 3: group pages by subject ----------
+
+// The one remaining hardcoded list. Used only to count independent sources.
+// Sites where each page has a different author, so each page is its own source.
+const MULTI_AUTHOR_HOSTS = new Set([
+  'youtube.com', 'youtu.be', 'reddit.com', 'facebook.com', 'medium.com',
+  'substack.com', 'x.com', 'twitter.com', 'tiktok.com', 'instagram.com', 'quora.com',
+]);
+
+function sourceKey(url: string): string {
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^(www|m)\./, '');
+    return MULTI_AUTHOR_HOSTS.has(host) ? canonicalUrl(url) : host;
+  } catch {
+    return url;
+  }
+}
+
+const isVideoHost = (u: string) => /youtube\.com|youtu\.be|vimeo\.com|dailymotion\.com/.test(u);
+
+// Choose the page shown to the user: right format first, then most text, then best-ranked
+export const pickRep = (members: Candidate[], contentType: string): Candidate => {
+  const fmt = (c: Candidate) =>
+    contentType === 'video' ? (isVideoHost(c.url) ? 1 : 0)
+    : contentType === 'article' ? (isVideoHost(c.url) ? 0 : 1)
+    : 0;
+  return [...members].sort((a, b) => fmt(b) - fmt(a) || b.text.length - a.text.length || a.id - b.id)[0];
+}
+
+export const makeGroup = (gid: number, subject: string, reason: string, members: Candidate[], contentType: string): Group => {
+  const rep = pickRep(members, contentType);
+  const others = members.filter(m => m !== rep);
+  return {
+    gid,
+    subject,
+    reason,
+    members,
+    rep,
+    sources: countSources(members),
+    queries: new Set(members.flatMap(m => m.foundBy)).size,
+    evidence: [rep, ...others].slice(0, 2).map(m => m.snippet),
+  };
+}
+
+// Turn the model's grouping into real groups, repairing anything it got wrong
+export const buildGroups = (candidates: Candidate[], g: z.infer<typeof GroupSchema>, contentType: string) => {
+  const byId = new Map(candidates.map(c => [c.id, c]));
+  const used = new Set<number>();
+
+  // Keep only ids that exist and haven't been placed already
+  const take = (ids: number[]): Candidate[] =>
+    ids.filter(id => byId.has(id) && !used.has(id)).map(id => {
+      used.add(id);
+      return byId.get(id)!;
+    });
+
+  const groups: Group[] = [];
+  for (const raw of g.groups) {
+    const members = take(raw.ids);
+    if (members.length) groups.push(makeGroup(groups.length, raw.subject, raw.reason, members, contentType));
+  }
+  const setAside = take(g.notSpecific);
+
+  // Safety net: a candidate the model forgot becomes its own group, never silently lost
+  for (const c of candidates) {
+    if (!used.has(c.id)) {
+      used.add(c.id);
+      groups.push(makeGroup(groups.length, c.title, 'not placed by grouper', [c], contentType));
+    }
+  }
+  return { groups, setAside };
+}
+
+// Agreement bonus: small, capped, and never rescues a poor match
+export const agreementBonus = (baseScore: number, sources: number, queries: number): number => {
+  // Many pages from ONE query is not agreement; the query may simply be biased
+  if (baseScore < 4 || queries < 2) return 0;
+  const extra = (queries - 1) + Math.max(0, sources - 1);
+  return Math.min(1.5, 0.5 * extra);
+}
+
+
+           // 0  1.5

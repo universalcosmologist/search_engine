@@ -1,0 +1,205 @@
+{
+  "label": "baseline",
+  "when": "2026-11-29T08:26:15.682Z",
+  "rows": [
+    {
+      "name": "suez#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "huge cargo ship stuck sideways canal tiny digger photo article",
+        "cargo ship blockage halted world trade a week article",
+        "tiny digger photo canal blockage halted global trade week article",
+        "huge cargo ship sideways canal stopped world trade week tiny digger article"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+      "topSubjects": [
+        "10 2021 Suez Canal obstruction (Ever Given)"
+      ],
+      "seconds": 32
+    },
+    {
+      "name": "suez#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "huge cargo ship stuck sideways canal halted trade week article",
+        "tiny digger trying free stuck ship photo article",
+        "world trade stopped a week by canal ship blockage article",
+        "jokes spread over canal ship jam with tiny digger article"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://www.allianz.com/en/economic_research/insights/publications/specials_fmo/2021_03_26_SupplyChainDisruption.html",
+      "topSubjects": [
+        "10 Ever Given blockage of the Suez Canal (March 2021)"
+      ],
+      "seconds": 26
+    },
+    {
+      "name": "david#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 1,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "father filming son after dental procedure, kid confused video"
+      ],
+      "link": "ok",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=txqiwrbYGrs",
+      "topSubjects": [
+        "10 David After Dentist (viral video of David DeVore Jr., 2008)",
+        "7 Unnamed: teen boy in car after wisdom tooth surgery pretends to drive (Clip Tiger)",
+        "6.5 Unnamed: teen boy sits in backseat after dental surgery, eyes stuck open (Clip Tiger)"
+      ],
+      "seconds": 51
+    },
+    {
+      "name": "david#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 2,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "What does a sedated kid say about reality in car video",
+        "post-dental surgery kid under anesthesia asks Is this real life video"
+      ],
+      "link": "ok",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=txqiwrbYGrs",
+      "topSubjects": [
+        "10 David After Dentist"
+      ],
+      "seconds": 53
+    },
+    {
+      "name": "serial#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "Baltimore high school girl murder 1990s podcast episode review",
+        "ex‑boyfriend convicted host questions murder podcast episode analysis",
+        "payphone and Best Buy feature in Baltimore murder podcast episode transcript",
+        "1990s Baltimore high school girl case host doubts ex‑boyfriend podcast episode summary"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://genius.com/Serial-podcast-episode-9-to-be-suspected-annotated",
+      "topSubjects": [
+        "10 Serial (2014) – Hae Min Lee murder case",
+        "5.5 Best Buy pay phone incident linked to Serial",
+        "1 DNA link to 1996 cold case mentioned in Serial podcast"
+      ],
+      "seconds": 58
+    },
+    {
+      "name": "serial#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 4,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "1990s Baltimore high school girl murder ex‑boyfriend convicted podcast episode",
+        "host doubts ex‑boyfriend guilt, payphone clue Baltimore murder podcast episode",
+        "Baltimore high school girl murder, Best Buy reference, 1990s podcast episode",
+        "Baltimore 1990s high school murder, ex‑boyfriend conviction podcast episode"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://www.pbs.org/newshour/show/serial-shined-light-troubled-justice-system",
+      "topSubjects": [
+        "10 Serial (podcast)",
+        "7 Serial S01 Ep 1: The Alibi",
+        "6.5 1999 murder of Hae Min Lee (Woodlawn High School)",
+        "5 Unnamed: HBO docuseries about the 1999 Hae Min Lee murder case"
+      ],
+      "seconds": 58
+    },
+    {
+      "name": "carr-article#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 1,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "Nietzsche internet distraction writer can't focus long books article"
+      ],
+      "link": "ok",
+      "score": 8.5,
+      "returnedUrl": "https://www.theatlantic.com/magazine/archive/2008/07/is-google-making-us-stupid/306868",
+      "topSubjects": [
+        "8.5 Internet's impact on focus and reading",
+        "6.5 Nietzsche's 1882 typewriter (Malling-Hansen Writing Ball)",
+        "3 HAL 9000 malfunction in 2001: A Space Odyssey",
+        "2 Nietzsche's manifesto for reading"
+      ],
+      "seconds": 42
+    },
+    {
+      "name": "carr-article#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 1,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "author cites Nietzsche, internet prevents concentrating on long books article"
+      ],
+      "link": "ok",
+      "score": 10,
+      "returnedUrl": "https://www.theatlantic.com/magazine/archive/2008/07/is-google-making-us-stupid/306868",
+      "topSubjects": [
+        "10 Is Google Making Us Stupid?",
+        "6.5 Internet reduces attention span",
+        "5 Nietzsche’s typewriter",
+        "3 HAL 9000 (2001: A Space Odyssey)",
+        "2 2001: A Space Odyssey (film)"
+      ],
+      "seconds": 64
+    },
+    {
+      "name": "movie#1",
+      "stage": "ranked #3",
+      "rank": 3,
+      "queriesFound": 1,
+      "queriesRun": 4,
+      "foundByQueries": [
+        "leader kills friend with log, burns eyes, visits girl ending explained"
+      ],
+      "link": "-",
+      "score": 2,
+      "returnedUrl": "https://www.youtube.com/watch?v=p6gR30D2K1M",
+      "topSubjects": [
+        "4 The Ritual (2017)",
+        "3 The Woods (2012)",
+        "2 Wrong Turn 6: Last Resort",
+        "2 There's Someone Inside Your House (film)",
+        "2 Evil Dead Burn"
+      ],
+      "seconds": 69
+    },
+    {
+      "name": "movie#2",
+      "stage": "never retrieved",
+      "rank": null,
+      "queriesFound": 0,
+      "queriesRun": 4,
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "6.5 The Last Cabin (2025)"
+      ],
+      "seconds": 55
+    }
+  ]
+}

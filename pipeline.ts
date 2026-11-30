@@ -1,0 +1,123 @@
+//we have quite a few changes for the pipeline
+//first we are trying to remove the type 1 and type 2 duplicates
+import {extractor} from './extractor.ts';
+import {planner} from './planner.ts';
+import { pathToFileURL } from 'node:url';
+import {judge} from './judge.ts';
+import {run} from './run_pipeline.ts';
+import { FactsSchema,   PlanSchema,  JudgeSchema, GroupSchema,type Candidate} from './schema.ts';
+import {tvly} from './api.ts';
+import {dedupe,buildGroups,agreementBonus} from './cleaning_pipeline.ts';
+import {grouper} from './grouper.ts';
+
+
+type Raw = { title: string; url: string; text: string; queryIdx: number };
+
+
+function baselineQuery(facts: any): string {
+  const picked = facts.facts
+    .filter((f: any) => f.certainty === 'sure' && f.distinctiveness !== 'low')
+    .map((f: any) => String(f.text).replace(/[.\s]+$/, ''));
+  if (!picked.length) return facts.summary;
+  const lead = ({ movie: 'movie', tv_show: 'tv show', video: 'video', article: 'article', podcast: 'podcast episode', other: '' } as any)[facts.contentType] ?? '';
+  return `${lead} ${picked.join('. ')}`.trim().slice(0, 350);
+}
+
+
+export const findContent = async (userMemory: string) => {
+  // 1. EXTRACT
+  const facts = await run(extractor, `Person's memory:\n${userMemory}`, FactsSchema, 'EXTRACT');
+
+  // 2. PLAN
+  const plan = await run(planner, `Facts:\n${JSON.stringify(facts)}`, PlanSchema, 'PLAN');
+
+  // 3. SEARCH (round-robin so every query contributes)
+  // 3. SEARCH (imporved for removing duplicates)
+    const queries: string[] = [baselineQuery(facts), ...plan.queries.map((q: any) => q.query)].slice(0, 5);
+  const perQuery: any[][] = [];
+  for (const q of queries) {
+    console.log('[SEARCH]', q);
+    const res = await tvly.search(q, { maxResults: 5 });
+    console.log(res);
+    perQuery.push(res.results);
+  }
+
+  // Interleave so every query contributes, and remember which query found each result
+  const raws: Raw[] = [];
+  for (let rank = 0; rank < 5; rank++) {
+    perQuery.forEach((results, queryIdx) => {
+      const r = results[rank];
+      if (r) raws.push({ title: r.title, url: r.url, text: String(r.content), queryIdx });
+    });
+  }
+
+   // Remove duplicates BEFORE cutting to 15, so copies never take up candidate slots
+    const unique = dedupe(raws);
+  console.log(`[DEDUPE] ${raws.length} raw results -> ${unique.length} unique`);
+
+  const candidates: Candidate[] = unique.slice(0, 15).map((c, i) => ({
+    id: i,
+    title: c.title,
+    url: c.url,
+    text: c.text,
+    snippet: c.text.slice(0, 250),
+    foundBy: [...c.foundBy],
+    alsoAt: c.alsoAt,
+  }));
+
+  // 4. GROUP by subject (type 3). The grouper sees the URL, truncated.
+  const grouping = await run(grouper, `Candidates:...`, GroupSchema, 'GROUP', { fill: { notSpecific: [] } });
+  const { groups, setAside } = buildGroups(candidates, grouping, facts.contentType);
+
+  console.log(`[GROUP] ${candidates.length} pages -> ${groups.length} subjects (${setAside.length} set aside)`);
+  for (const g of groups) {
+    if (g.members.length > 1) {
+      console.log(`[GROUP merged] "${g.subject}": ${g.members.map(m => m.title).join('  +  ')}  (${g.reason})`);
+    }
+  }
+  for (const s of setAside) console.log(`[GROUP set aside] "${s.title}" ${s.url}`);
+
+  // 5. JUDGE subjects
+  const verdict = await run(
+    judge,
+    `Facts:\n${JSON.stringify(facts)}\n\nSubjects:\n${JSON.stringify(groups.map(g => ({ id: g.gid, subject: g.subject, evidence: g.evidence })))}`,
+    JudgeSchema,
+    'JUDGE',
+  );
+
+  // 6. Map back to real URLs and apply the agreement bonus in code
+  const top = verdict.ranked
+    .flatMap((r: any) => {
+      const g = groups.find(g => g.gid === r.id);
+      if (!g) return [];
+      const bonus = agreementBonus(r.score, g.sources, g.queries);
+      return [{
+        subject: g.subject,
+        score: Math.min(10, r.score + bonus),
+        baseScore: r.score,
+        bonus,
+        matched: r.matched,
+        contradicted: r.contradicted,
+        basis: r.basis,
+        url: g.rep.url,
+        alsoCoveredBy: g.members.filter(m => m !== g.rep).map(m => m.url),
+        sources: g.sources,
+        queries: g.queries,
+        groupReason: g.reason,
+        members: g.members.map(m => ({ title: m.title, url: m.url, queries: m.foundBy })),   // <-- new
+      }];
+    })
+    .sort((a: any, b: any) => b.score - a.score);
+
+    return {
+    top,
+    followUpQuestion: verdict.followUpQuestion,
+    trace: {
+      queries,
+      pool: unique.map(u => ({ title: u.title, url: u.url, queries: [...u.foundBy] })),
+      candidates: candidates.map(c => ({ title: c.title, url: c.url, queries: c.foundBy })),
+      setAside: setAside.map(s => ({ title: s.title, url: s.url, queries: s.foundBy })),
+    },
+  };
+}
+
