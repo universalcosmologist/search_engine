@@ -1,5 +1,24 @@
 import z from 'zod';
 
+const Quoted = z.object({
+  fact: z.string(),
+  quote: z.string().describe('Exact words copied from a title or excerpt, at most 12 words'),
+});
+
+export const JudgeSchema = z.object({
+  ranked: z.array(z.object({
+    id: z.number().describe('The subject id from the input'),
+    role: z.enum(['itself', 'reference', 'coverage', 'pointer', 'unrelated']),
+    score: z.number().describe('0 to 10'),
+    matched: z.array(Quoted),
+    contradicted: z.array(Quoted),
+    basis: z.enum(['page_text', 'own_knowledge', 'both']),
+    evidence: z.enum(['usable', 'title_only']),
+    pointsTo: z.string().nullable().describe('Only for role pointer: the name of the work the page names or quotes'),
+  })),
+  followUpQuestion: z.string().nullable(),
+});
+
 export const FactsSchema = z.object({
   contentType: z.enum(['movie', 'tv_show', 'video', 'article', 'podcast', 'other']),
   summary: z.string().describe('One sentence on what the work is about, using only the person\'s words'),
@@ -30,16 +49,6 @@ export const MergeSchema = z.object({
 });
 
 // Judge now scores subjects, so `work` is gone and `id` means subject id
-export const JudgeSchema = z.object({
-  ranked: z.array(z.object({
-    id: z.number().describe('The subject id from the input'),
-    score: z.number().describe('0 to 10'),
-    matched: z.array(z.string()),
-    contradicted: z.array(z.string()),
-    basis: z.enum(['page_text', 'own_knowledge', 'both']),
-  })),
-  followUpQuestion: z.string().nullable(),
-});
 
 export const GroupSchema = z.object({
   groups: z.array(z.object({

@@ -4,6 +4,12 @@
 import { z } from 'zod';
 import { type Candidate, type Deduped, type Group,  MergeSchema, type Raw ,type TextLike} from './schema.ts';
 
+const ROLE_CAP = { itself: 10, reference: 10, coverage: 5, pointer: 3, unrelated: 1 } as const;
+
+const norm = (s: string) =>
+  s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+
 const TRACKING_PARAMS = new Set([
   'fbclid', 'gclid', 'igshid', 'mc_cid', 'mc_eid', 'ref', 'ref_src',
   'feature', 'si', 'pp', 'vl', 'xstg', 'cmpid', 'spm',
@@ -211,4 +217,29 @@ export const agreementBonus = (baseScore: number, sources: number, queries: numb
 }
 
 
-           // 0  1.5
+// Enforce the judge's rules in code, because the model does not always follow them.
+export function checkJudgement(r: any, g: Group) {
+  const haystack = norm([...g.members.map(m => m.title), ...g.evidence].join(' '));
+  const quoted = (items: any[]) => items.filter(it => {
+    if (r.basis === 'own_knowledge' && !it.quote) return true;   // allowed: no quote, own knowledge
+    const q = norm(it.quote ?? '');
+    return q.length >= 4 && haystack.includes(q);                // the quote must really be in the evidence
+  });
+
+  const matched = quoted(r.matched ?? []);
+  const contradicted = quoted(r.contradicted ?? []);
+  const dropped = (r.matched?.length ?? 0) - matched.length;
+
+  let cap:number = ROLE_CAP[r.role as keyof typeof ROLE_CAP] ?? 5;
+  if (r.evidence === 'title_only') cap = Math.min(cap, 7);
+  if (matched.length === 0) cap = Math.min(cap, 4);
+
+  return { matched, contradicted, dropped, cap };
+}
+
+export type Status = 'found' | 'probable' | 'not_found';
+export function statusOf(top: { score: number; role: string }[]): Status {
+  const best = top.find(t => t.role === 'itself' || t.role === 'reference');
+  if (!best || best.score < 6) return 'not_found';
+  return best.score >= 8 ? 'found' : 'probable';
+}

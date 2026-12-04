@@ -7,7 +7,7 @@ import {judge} from './judge.ts';
 import {run} from './run_pipeline.ts';
 import { FactsSchema,   PlanSchema,  JudgeSchema,type Candidate, MergeSchema} from './schema.ts';
 import {tvly} from './api.ts';
-import {dedupe,buildGroups,agreementBonus} from './cleaning_pipeline.ts';
+import {dedupe,buildGroups,agreementBonus,checkJudgement,statusOf} from './cleaning_pipeline.ts';
 import {grouper} from './grouper.ts';
 
 
@@ -92,28 +92,40 @@ export const findContent = async (userMemory: string) => {
   }
   for (const s of setAside) console.log(`[GROUP set aside] "${s.title}" ${s.url}`);
 
-  // 5. JUDGE subjects
+    // 5. JUDGE subjects
   const verdict = await run(
     judge,
-    `Facts:\n${JSON.stringify(facts)}\n\nSubjects:\n${JSON.stringify(groups.map(g => ({ id: g.gid, subject: g.subject, evidence: g.evidence })))}`,
+    `Facts:\n${JSON.stringify(facts)}\n\nSubjects:\n${JSON.stringify(groups.map(g => ({
+      id: g.gid,
+      subject: g.subject,
+      titles: g.members.map(m => m.title),
+      evidence: g.evidence,
+    })))}`,
     JudgeSchema,
     'JUDGE',
+    { fill: { followUpQuestion: null } },
   );
 
-  // 6. Map back to real URLs and apply the agreement bonus in code
-    const top = verdict.ranked
+  // 6. Map back to real URLs, enforce rules in code, then apply the agreement bonus
+  const top = verdict.ranked
     .flatMap((r: any) => {
       const g = groups.find(g => g.gid === r.id);
       if (!g) return [];
-      const bonus = agreementBonus(r.score, g.sources, g.queries);
+      const chk = checkJudgement(r, g);
+      const base = Math.min(r.score, chk.cap);
+      const bonus = agreementBonus(base, g.sources, g.queries);
       return [{
         subject: g.subject,
-        score: Math.min(10, r.score + bonus),
-        baseScore: r.score,
+        role: r.role,
+        score: Math.min(10, chk.cap, base + bonus),   // the bonus can never lift a page past its cap
+        judgeScore: r.score,
+        baseScore: base,
         bonus,
-        matched: r.matched,
-        contradicted: r.contradicted,
+        matched: chk.matched,
+        contradicted: chk.contradicted,
+        droppedQuotes: chk.dropped,
         basis: r.basis,
+        pointsTo: r.pointsTo ?? null,
         url: g.rep.url,
         alsoCoveredBy: g.members.filter(m => m !== g.rep).map(m => m.url),
         sources: g.sources,
@@ -124,15 +136,16 @@ export const findContent = async (userMemory: string) => {
     })
     .sort((a: any, b: any) => b.score - a.score);
 
-    return {
+  const status = statusOf(top);
+  // Names that pointer pages mention: input for the step 6 second round
+  const learned = [...new Set(top.filter((t: any) => t.role === 'pointer' && t.pointsTo).map((t: any) => t.pointsTo))];
+
+  return {
+    status,
     top,
-    followUpQuestion: verdict.followUpQuestion,
-    trace: {
-      queries,
-      pool: unique.map(u => ({ title: u.title, url: u.url, queries: [...u.foundBy] })),
-      candidates: candidates.map(c => ({ title: c.title, url: c.url, queries: c.foundBy })),
-      setAside: setAside.map(s => ({ title: s.title, url: s.url, queries: s.foundBy })),
-    },
-  };
-}
+    learned,
+    followUpQuestion: status === 'not_found' ? verdict.followUpQuestion : null,
+    trace: { /* unchanged */ },
+  }
+};
 

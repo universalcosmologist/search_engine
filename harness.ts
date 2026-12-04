@@ -107,16 +107,22 @@ function evaluate(c: (typeof CASES)[number], out: any) {
     link = c.goodLink.test(rep) ? 'ok' : poolHits.some((p: any) => c.goodLink!.test(p.url)) ? 'other+' : 'other';
   }
 
-  return {
+    return {
     stage,
     rank,
+    status: out.status,
+    role: rank ? out.top[idx].role : null,
     queriesFound: foundBy.length,
     queriesRun: t.queries.length,
+    queries: t.queries,
     foundByQueries: foundBy.map((i: number) => t.queries[i]),
     link,
     score: rank ? out.top[idx].score : null,
     returnedUrl: rank ? out.top[idx].url : null,
-    topSubjects: out.top.map((e: any) => `${e.score} ${e.subject}`),
+    topSubjects: out.top.map((e: any) => `${e.score} [${e.role}] ${e.subject}`),
+    topCandidates: t.candidates.slice(0, 8).map((c: any) => `${c.title}  (queries ${c.queries.join(',')})`),
+    learned: out.learned ?? [],
+    followUp: out.followUpQuestion ?? null,
   };
 }
 
@@ -144,29 +150,42 @@ for (let i = 0; i < jobs.length; i++) {
 
 // ---------- Report ----------
 const pad = (v: any, n: number) => String(v ?? '-').padEnd(n);
-console.log('\n' + pad('case', 16) + pad('result', 24) + pad('rank', 6) + pad('queries', 9) + pad('link', 8) + pad('score', 7) + 'sec');
-console.log('-'.repeat(76));
+console.log('\n' + pad('case', 16) + pad('result', 24) + pad('status', 11) + pad('rank', 6) + pad('queries', 9) + pad('link', 8) + pad('score', 7) + 'sec');
+console.log('-'.repeat(87));
 for (const r of rows) {
   const q = r.queriesRun ? `${r.queriesFound}/${r.queriesRun}` : '-';
-  console.log(pad(r.name, 16) + pad(r.stage, 24) + pad(r.rank, 6) + pad(q, 9) + pad(r.link, 8) + pad(r.score, 7) + (r.seconds ?? '-'));
+  console.log(pad(r.name, 16) + pad(r.stage, 24) + pad(r.status, 11) + pad(r.rank, 6) + pad(q, 9) + pad(r.link, 8) + pad(r.score, 7) + (r.seconds ?? '-'));
 }
 
 const n = rows.length;
-console.log('-'.repeat(76));
+console.log('-'.repeat(87));
 console.log(
+  `answered (rank 1, not abstained): ${rows.filter(r => r.rank === 1 && r.status !== 'not_found').length}/${n}   ` +
   `rank 1: ${rows.filter(r => r.rank === 1).length}/${n}   ` +
   `top 5: ${rows.filter(r => r.rank).length}/${n}   ` +
   `retrieved at all: ${rows.filter(r => r.stage !== 'never retrieved' && r.stage !== 'ERROR').length}/${n}   ` +
   `errors: ${rows.filter(r => r.stage === 'ERROR').length}`,
 );
+// The worst outcome: confident but wrong
+const confidentWrong = rows.filter(r => r.stage !== 'ERROR' && r.rank !== 1 && r.status && r.status !== 'not_found');
+console.log(`confident but wrong: ${confidentWrong.length}/${n}${confidentWrong.length ? '  (' + confidentWrong.map(r => r.name).join(', ') + ')' : ''}`);
 
 for (const r of rows.filter(r => r.error)) console.log(`\n${r.name}: ${r.error}`);
 
-if (details) {
-  for (const r of rows.filter(r => r.topSubjects)) {
-    console.log(`\n${r.name} — what the judge ranked:`);
-    r.topSubjects.forEach((s: string) => console.log('   ' + s));
-    if (r.foundByQueries?.length) console.log('   answer found by: ' + r.foundByQueries.join('  |  '));
+const failed = (r: any) => r.topSubjects && (r.rank !== 1 || r.status === 'not_found');
+
+for (const r of rows.filter(r => r.topSubjects && (details || failed(r)))) {
+  console.log(`\n${r.name} — ${r.status}, what the judge ranked:`);
+  r.topSubjects.forEach((s: string) => console.log('   ' + s));
+  if (r.foundByQueries?.length) console.log('   answer found by: ' + r.foundByQueries.join('  |  '));
+
+  if (failed(r)) {   // always shown for failures, even without --details
+    console.log('   queries run:');
+    r.queries.forEach((q: string, i: number) => console.log(`     ${i}. ${q}`));
+    console.log('   top candidates:');
+    r.topCandidates.forEach((c: string) => console.log('     ' + c));
+    if (r.learned.length) console.log('   names learned from pointer pages: ' + r.learned.join(', '));
+    if (r.followUp) console.log('   judge asks: ' + r.followUp);
   }
 }
 
