@@ -81,6 +81,8 @@ async function quiet<T>(fn: () => Promise<T>): Promise<T> {
 
 // ---------- Where did the right answer end up? ----------
 function evaluate(c: (typeof CASES)[number], out: any) {
+  console.log("checking if out is alright or not");
+  console.log(out);
   const t = out.trace;
   const re = c.match;
 

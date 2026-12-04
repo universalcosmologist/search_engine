@@ -1,110 +1,36 @@
 {
-  "label": "step 3 and 4 improvement again twice",
-  "when": "2026-12-01T07:08:59.164Z",
+  "label": "step 5 improvement",
+  "when": "2026-12-04T09:32:27.424Z",
   "rows": [
     {
       "name": "suez",
-      "stage": "ranked #1",
-      "rank": 1,
-      "queriesFound": 5,
-      "queriesRun": 5,
-      "foundByQueries": [
-        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free. everyone made jokes about it",
-        "huge cargo ship sideways in canal blocked world trade for a week article",
-        "huge cargo ship stuck sideways in canal tiny digger trying to free it article",
-        "cargo ship stuck sideways in canal caused week‑long trade halt ending explained article",
-        "What article describes a huge cargo ship stuck in a canal that halted trade?"
-      ],
-      "link": "-",
-      "score": 10,
-      "returnedUrl": "https://www.instagram.com/popular/suez-canal-2021-incident",
-      "topSubjects": [
-        "10 Ever Given blockage of Suez Canal (2021)"
-      ],
-      "seconds": 45
-    },
-    {
-      "name": "david",
-      "stage": "ranked #1",
-      "rank": 1,
-      "queriesFound": 5,
-      "queriesRun": 5,
-      "foundByQueries": [
-        "video a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the kid asks his dad if this was real life. the dad is filming the kid",
-        "little kid in back of car after dental surgery out of anesthesia video",
-        "kid in car after dental surgery asks dad if real life video",
-        "kid in back seat after dental surgery asks dad is this real life video",
-        "Which video shows a kid after dental surgery asking if this is real life?"
-      ],
-      "link": "other",
-      "score": 10,
-      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
-      "topSubjects": [
-        "10 David After Dentist"
-      ],
+      "stage": "ERROR",
+      "error": "Cannot read properties of undefined (reading 'filter')",
       "seconds": 72
     },
     {
-      "name": "serial",
-      "stage": "ranked #1",
-      "rank": 1,
-      "queriesFound": 5,
-      "queriesRun": 5,
-      "foundByQueries": [
-        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex‑boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
-        "90s Baltimore high school girl murder podcast episode",
-        "Baltimore high school girl murder payphone podcast episode",
-        "Ex‑boyfriend convicted in Baltimore high school girl murder host questions podcast episode",
-        "What podcast episode is about a 90s Baltimore high school girl murder?"
-      ],
-      "link": "-",
-      "score": 10,
-      "returnedUrl": "https://en.wikipedia.org/wiki/Serial_(podcast)",
-      "topSubjects": [
-        "10 Serial podcast",
-        "9.5 Serial Podcast – Episode 1: The Alibi | Genius",
-        "8 Supreme Court won't give Adnan Syed new trial in 'Serial' podcast case",
-        "8 Act One - This American Life",
-        "6 A Review of The Serial Podcast: Unraveling the Story of a Baltimore Murder Free Essay Example"
-      ],
+      "name": "david",
+      "stage": "ERROR",
+      "error": "Cannot read properties of undefined (reading 'filter')",
       "seconds": 66
     },
     {
+      "name": "serial",
+      "stage": "ERROR",
+      "error": "Cannot read properties of undefined (reading 'filter')",
+      "seconds": 101
+    },
+    {
       "name": "carr-article",
-      "stage": "ranked #1",
-      "rank": 1,
-      "queriesFound": 1,
-      "queriesRun": 5,
-      "foundByQueries": [
-        "article a writer said he couldn't concentrate on long books anymore because of the internet. the article brought up Nietzsche. the article brought up a typewriter. the article ended with a scene from a space movie where a computer begs not to be shut down"
-      ],
-      "link": "other",
-      "score": 8.5,
-      "returnedUrl": "https://www.bartleby.com/essay/Essay-Comparing-Carr-And-Turkle-PCQQ9UA2CNV",
-      "topSubjects": [
-        "8.5 Is Google Making Us Stupid?",
-        "5 How Typing Transformed Nietzsche’s Consciousness",
-        "2 Just say no (to content): Nietzsche’s surprising “information diet” - Ars Technica"
-      ],
-      "seconds": 89
+      "stage": "ERROR",
+      "error": "Cannot read properties of undefined (reading 'filter')",
+      "seconds": 70
     },
     {
       "name": "movie",
-      "stage": "never retrieved",
-      "rank": null,
-      "queriesFound": 0,
-      "queriesRun": 5,
-      "foundByQueries": [],
-      "link": "-",
-      "score": null,
-      "returnedUrl": null,
-      "topSubjects": [
-        "5 They Keep Getting Killed… Until They Discover Why The Night Keeps Repeating | Movie Recap",
-        "3 Friends Discover a Hidden Cabin Where a Monster Has Been ...",
-        "2 Midnight Movie Snack on Facebook: \"Fortress (1985) starts as a rural kidnapping thriller and slowly turns into something far more unset…\"",
-        "1 The Last Cabin (2025) | Horror | Movie Recap"
-      ],
-      "seconds": 76
+      "stage": "ERROR",
+      "error": "Cannot read properties of undefined (reading 'filter')",
+      "seconds": 80
     }
   ]
 }
