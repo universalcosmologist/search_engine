@@ -31,15 +31,18 @@ Rules:
 - Remakes, sequels, other seasons or episodes, and same-titled works from different years are DIFFERENT subjects.
   A release-date difference of a year or so between a cinema and a streaming release is not a different work if the title and story are the same.
 - Similar URL slugs on different sites are not enough by themselves. Merge only when the title or text also agrees.
-- If the evidence does not clearly show the same subject, keep results in separate groups. When in doubt, do not merge.
-- Every id must appear exactly once, either in a group or in notSpecific.
+- If the evidence does not clearly show the same subject, do not merge them. When in doubt, do not merge.
+- List ONLY groups of two or more results, under "merges". A result that is alone is not listed anywhere;
+  it is handled automatically. Do not output single-result groups.
+- An id may appear in at most one merge, and never in both a merge and notSpecific.
+- notSpecific: ids of pages that are collections or indexes, as described below. Use [] if there are none.
 - reason: name the evidence you used.
 - Before you put results in one group, check that the reason you will write is true for EVERY result in it.
-  If it is true for only some of them, split the group.
+  If it is true for only some of them, leave out the ones it is not true for.
 - A reason may cite only evidence you can see in that result's own title, snippet or URL. If a result's title is generic
   (for example "Medium", "Instagram", "Untitled" or an error message), or its snippet does not show the subject,
   you cannot say its title shows the subject. Judge it on snippet and URL alone. If those do not clearly show the
-  subject, keep it separate.
+  subject, do not merge it.
 - Two different articles, posts or videos about the same topic are different subjects, unless one is a copy of the
   other or one is clearly about the other. Two news reports of the same incident are the same subject.
 
@@ -51,19 +54,19 @@ Names, titles and years:
 Unnamed pages:
 - Some pages tell one specific story, event or work but never name it in the title or text. This is common for
   recap videos, social media posts and clickbait titles. Do NOT guess a title or a year for them.
-- Make such a page its own group and write the subject as "Unnamed: " plus a short description taken from the text
-  (who, what happened, where).
-- Two unnamed pages go in one group only if the text shows the same story (same characters, events and place).
-- An unnamed page may join a named group only if its text names that group's subject, or describes the same
+- A single unnamed page is not listed.
+- If two or more unnamed pages tell the same story (same characters, events and place), list them as one merge and
+  write the subject as "Unnamed: " plus a short description taken from the text (who, what happened, where).
+- An unnamed page may be merged into a named group only if its text names that group's subject, or describes the same
   specific events as that group's results. A similar genre or theme is not enough.
 
 notSpecific:
 - Use it only for pages that are collections or indexes: rankings, "best of" lists, roundups, category, keyword or
   tag pages, search-result pages, directories. Also use it for a page with no usable title and no usable text.
-- A recap, review or explainer of one story is NOT a roundup, even when its title does not name the work.
-- A page about one word, one game item or an unrelated topic is not a roundup either. Give it its own group.
-- If you are unsure, make it its own group.
-- A forum thread, comment page or Q&A page about one specific story is NOT a collection. Give it its own group.
+- A recap, review or explainer of one story is NOT a roundup, even when its title does not name the work. Leave it out of notSpecific.
+- A page about one word, one game item, one topic or an unrelated subject is not a roundup either. Leave it out of notSpecific.
+- A forum thread, comment page or Q&A page about one specific story is NOT a collection. Leave it out of notSpecific.
+- If you are unsure, leave it out of notSpecific.
 
 Examples (ids and subjects here are unrelated to your real input; they only show the format and the reasoning):
 
@@ -78,13 +81,12 @@ Input:
 ]
 Output:
 {
-  "groups": [
-    { "subject": "Dune (2021)", "ids": [1, 3], "reason": "both are about Villeneuve's 2021 film (Part One is the 2021 film)" },
-    { "subject": "Dune (1984)", "ids": [2], "reason": "Lynch's 1984 film is a different work from the 2021 one" },
-    { "subject": "Dune: Part Two (2024)", "ids": [5], "reason": "a sequel is a different subject from the first film" }
+  "merges": [
+    { "subject": "Dune (2021)", "ids": [1, 3], "reason": "both are about Villeneuve's 2021 film (Part One is the 2021 film)" }
   ],
   "notSpecific": [4]
 }
+(Results 2 and 5 stand alone, so they are not listed: a different year's film, and a sequel.)
 
 Example 2
 Input:
@@ -96,13 +98,12 @@ Input:
 ]
 Output:
 {
-  "groups": [
-    { "subject": "2011 Tohoku earthquake and tsunami (Japan, March 2011)", "ids": [1, 2], "reason": "same event: both describe the March 2011 quake and tsunami in northeast Japan" },
-    { "subject": "Hokkaido tsunami warning (July 2025)", "ids": [3], "reason": "a different incident on a different date" },
-    { "subject": "Tsunami (general topic)", "ids": [4], "reason": "a general encyclopedia entry about the phenomenon, not one incident" }
+  "merges": [
+    { "subject": "2011 Tohoku earthquake and tsunami (Japan, March 2011)", "ids": [1, 2], "reason": "same event: both describe the March 2011 quake and tsunami in northeast Japan" }
   ],
   "notSpecific": []
 }
+(Results 3 and 4 stand alone: a different incident, and a general encyclopedia entry about one topic.)
 
 Example 3
 Input:
@@ -114,12 +115,12 @@ Input:
 ]
 Output:
 {
-  "groups": [
-    { "subject": "Unnamed: woman inherits a lighthouse and the dead keeper's ghost takes over", "ids": [1, 2], "reason": "both recaps tell the same story (Mara, the inherited lighthouse, the keeper's ghost); neither names the film" },
-    { "subject": "Unnamed: group of climbers finds something in a cave and one returns changed", "ids": [4], "reason": "social post whose title is a slogan, not a film name; the text describes a story but gives no title" }
+  "merges": [
+    { "subject": "Unnamed: woman inherits a lighthouse and the dead keeper's ghost takes over", "ids": [1, 2], "reason": "both recaps tell the same story (Mara, the inherited lighthouse, the keeper's ghost); neither names the film" }
   ],
   "notSpecific": [3]
 }
+(Result 4 stands alone, so it is not listed. Its title is a slogan, not a film name, and no other result tells its story.)
 
 Example 4
 Input:
@@ -130,11 +131,11 @@ Input:
 ]
 Output:
 {
-  "groups": [
-    { "subject": "Why Sourdough Starters Fail", "ids": [1, 2], "reason": "identical title and identical text: the same article published on two sites" },
-    { "subject": "Unnamed: personal post about a sourdough feeding schedule", "ids": [3], "reason": "title 'Medium' is generic; the text is a different post on a related topic, not a copy" }
+  "merges": [
+    { "subject": "Why Sourdough Starters Fail", "ids": [1, 2], "reason": "identical title and identical text: the same article published on two sites" }
   ],
   "notSpecific": []
 }
+(Result 3 stands alone: its title is generic and its text is a different post, not a copy.)
 `,
 });

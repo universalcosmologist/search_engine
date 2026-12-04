@@ -20,6 +20,15 @@ export const PlanSchema = z.object({
   })),
 });
 
+export const MergeSchema = z.object({
+  merges: z.array(z.object({
+    subject: z.string().describe('Short name from the page text or URL'),
+    ids: z.array(z.number()).describe('Two or more ids'),
+    reason: z.string(),
+  })),
+  notSpecific: z.array(z.number()),
+});
+
 // Judge now scores subjects, so `work` is gone and `id` means subject id
 export const JudgeSchema = z.object({
   ranked: z.array(z.object({

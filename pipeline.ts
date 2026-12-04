@@ -5,7 +5,7 @@ import {planner} from './planner.ts';
 import { pathToFileURL } from 'node:url';
 import {judge} from './judge.ts';
 import {run} from './run_pipeline.ts';
-import { FactsSchema,   PlanSchema,  JudgeSchema, GroupSchema,type Candidate} from './schema.ts';
+import { FactsSchema,   PlanSchema,  JudgeSchema,type Candidate, MergeSchema} from './schema.ts';
 import {tvly} from './api.ts';
 import {dedupe,buildGroups,agreementBonus} from './cleaning_pipeline.ts';
 import {grouper} from './grouper.ts';
@@ -66,7 +66,22 @@ export const findContent = async (userMemory: string) => {
   }));
 
   // 4. GROUP by subject (type 3). The grouper sees the URL, truncated.
-  const grouping = await run(grouper, `Candidates:...`, GroupSchema, 'GROUP', { fill: { notSpecific: [] } });
+   let grouping: any;
+  try {
+    grouping = await run(
+      grouper,
+      `Candidates:\n${JSON.stringify(candidates.map(c => ({
+        id: c.id, title: c.title, snippet: c.snippet, url: c.url.slice(0, 120),
+      })))}`,
+      MergeSchema,
+      'GROUP',
+      { fill: { merges: [], notSpecific: [] } },
+    );
+  } catch (err: any) {
+    if (err?.quota) throw err;   // a daily-limit stop should still reach the harness
+    console.log('[GROUP] failed, treating every page as its own subject:', String(err?.message).slice(0, 150));
+    grouping = { merges: [], notSpecific: [] };
+  }
   const { groups, setAside } = buildGroups(candidates, grouping, facts.contentType);
 
   console.log(`[GROUP] ${candidates.length} pages -> ${groups.length} subjects (${setAside.length} set aside)`);
@@ -86,7 +101,7 @@ export const findContent = async (userMemory: string) => {
   );
 
   // 6. Map back to real URLs and apply the agreement bonus in code
-  const top = verdict.ranked
+    const top = verdict.ranked
     .flatMap((r: any) => {
       const g = groups.find(g => g.gid === r.id);
       if (!g) return [];
@@ -104,7 +119,7 @@ export const findContent = async (userMemory: string) => {
         sources: g.sources,
         queries: g.queries,
         groupReason: g.reason,
-        members: g.members.map(m => ({ title: m.title, url: m.url, queries: m.foundBy })),   // <-- new
+        members: g.members.map(m => ({ title: m.title, url: m.url, queries: m.foundBy })),
       }];
     })
     .sort((a: any, b: any) => b.score - a.score);

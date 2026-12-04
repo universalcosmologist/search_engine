@@ -1,0 +1,118 @@
+{
+  "label": "step 3 and 4 improvement again",
+  "when": "2026-11-30T07:50:44.479Z",
+  "rows": [
+    {
+      "name": "suez",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free. everyone made jokes about it",
+        "cargo ship got stuck sideways in canal blocking world trade for a week article",
+        "huge cargo ship sideways in canal, tiny digger attempts rescue article",
+        "cargo ship canal blockage caused week-long halt to world trade article",
+        "What article describes a cargo ship stuck in a canal stopping world trade?"
+      ],
+      "link": "-",
+      "score": 6.5,
+      "returnedUrl": "https://www.express.co.uk/news/world/1414822/suez-canal-blocked-ship-stuck-crisis-pictures-crane-rescue",
+      "topSubjects": [
+        "6.5 Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk",
+        "6.5 How did one stuck ship hamper global trade? – INSITE Middle East and Islamic Studies",
+        "6 Suez Canal Blocked: What Really Happened to the Cargo",
+        "6 Evergreen Ship Stuck In Suez",
+        "5.5 Hopes and memes rest on ‘tiny’ excavator digging out Suez Canal ship - National | Globalnews.ca"
+      ],
+      "seconds": 41
+    },
+    {
+      "name": "david",
+      "stage": "ranked #1",
+      "rank": 1,
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "foundByQueries": [
+        "video a little kid in the back of a car after getting dental surgery. the kid is completely out of it from the anesthesia. the kid asks his dad if this was real life",
+        "little kid in car after dental surgery asks dad if real life video",
+        "kid in car after dental surgery out of it from anesthesia video",
+        "kid after dental surgery wonders if this is real life video ending explained",
+        "What video shows a kid after dental surgery asking if this is real life?"
+      ],
+      "link": "other+",
+      "score": 9,
+      "returnedUrl": "https://www.yahoo.com/news/david-david-dentist-video-22-232016181.html",
+      "topSubjects": [
+        "9 David from the ‘David After Dentist’ video is 22, and has thoughts on viral fame",
+        "8.5 OldschoolEmpire | Meme‘s & Funny Videos on Instagram: \"**😂 David After Dentist (Original Viral Video)** „**David After Dentist**“ is one of the earliest an…\"",
+        "8 Family cashing in on 'David After Dentist' - CNN.com",
+        "8 'David After Dentist' Star David DeVore Reflects On YouTube Fame",
+        "8 The Unexpected Story Behind One of YouTube's Biggest Memes"
+      ],
+      "seconds": 96
+    },
+    {
+      "name": "serial",
+      "stage": "ranked #3",
+      "rank": 3,
+      "queriesFound": 4,
+      "queriesRun": 5,
+      "foundByQueries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex‑boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
+        "90s Baltimore high school girl murder podcast episode",
+        "90s Baltimore high school girl murder payphone detail podcast episode",
+        "What podcast episode covers a 90s Baltimore high school girl murder and doubts ex‑boyfriend?"
+      ],
+      "link": "-",
+      "score": 5.5,
+      "returnedUrl": "https://www.wbaltv.com/article/serial-podcast-reinvigorates-1999-teen-murder-case/7090285",
+      "topSubjects": [
+        "8.5 In Baltimore, Serial's murder mystery is not just a whodunnit – it's real life | Serial | The Guardian",
+        "6 'Serial' Fans Are Flocking To The Best Buy At Center Of Murder | HuffPost Impact",
+        "5.5 'Serial' podcast reinvigorates 1999 teen murder case - WBAL",
+        "5 Best Theories Explaining Season One Serial Podcast",
+        "5 Serial (podcast)"
+      ],
+      "seconds": 61
+    },
+    {
+      "name": "carr-article",
+      "stage": "never retrieved",
+      "rank": null,
+      "queriesFound": 0,
+      "queriesRun": 5,
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "5 Analysis Of Friedrich Nietzsche´s Is Google Making USupid - 1010 Words | Bartleby",
+        "4 How typing transformed Nietzsche’s consciousness - Big Think",
+        "3 Books special: Can intelligent literature survive in the digital age? | The Independent | The Independent",
+        "3 The Effect of the Internet on Reading – Marquette University Law School Faculty Blog",
+        "0 The Simpsons' November 30 Internet Shutdown Prediction Goes Viral as Millions Fear a World Without Wi-Fi | IBTimes UK"
+      ],
+      "seconds": 62
+    },
+    {
+      "name": "movie",
+      "stage": "never retrieved",
+      "rank": null,
+      "queriesFound": 0,
+      "queriesRun": 5,
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "6 The Last Cabin (2025) | Horror | Movie Recap",
+        "4 Hell Fest (2018) Plot Summary & Story Explained",
+        "2 Two girls hit another girl violently with wooden log on road, watch",
+        "2 The Law Failed His Little Girl, So He Decided to End It Himself",
+        "2 Last Straw (2024) Movie Ending Explained: Did Nancy Earn Her Spot as the Final Girl? - High On Films"
+      ],
+      "seconds": 56
+    }
+  ]
+}

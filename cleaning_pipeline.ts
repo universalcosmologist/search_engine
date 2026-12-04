@@ -2,7 +2,7 @@
 // ---------- Duplicate removal (type 1: same page, type 2: same content) ----------
 
 import { z } from 'zod';
-import { type Candidate, type Deduped, type Group,  GroupSchema, type Raw ,type TextLike} from './schema.ts';
+import { type Candidate, type Deduped, type Group,  MergeSchema, type Raw ,type TextLike} from './schema.ts';
 
 const TRACKING_PARAMS = new Set([
   'fbclid', 'gclid', 'igshid', 'mc_cid', 'mc_eid', 'ref', 'ref_src',
@@ -174,7 +174,7 @@ export const makeGroup = (gid: number, subject: string, reason: string, members:
 }
 
 // Turn the model's grouping into real groups, repairing anything it got wrong
-export const buildGroups = (candidates: Candidate[], g: z.infer<typeof GroupSchema>, contentType: string) => {
+export const buildGroups = (candidates: Candidate[], g: z.infer<typeof MergeSchema>, contentType: string) => {
   const byId = new Map(candidates.map(c => [c.id, c]));
   const used = new Set<number>();
 
@@ -186,7 +186,7 @@ export const buildGroups = (candidates: Candidate[], g: z.infer<typeof GroupSche
     });
 
   const groups: Group[] = [];
-  for (const raw of g.groups) {
+  for (const raw of g.merges) {
     const members = take(raw.ids);
     if (members.length) groups.push(makeGroup(groups.length, raw.subject, raw.reason, members, contentType));
   }

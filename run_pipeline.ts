@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 const MAX_WAIT_MS = 150_000;   // longest we will wait out a rate limit (was 90s; a 119s wait was refused before)
-
+const NUDGE = '\n\nYour previous reply was not valid JSON. The input is given above in this message. Reply with ONLY the JSON object, no other text.';
 // "52.275s", "1m26.4s", "250ms", plain seconds like "30", or an HTTP-date -> milliseconds
 function parseDuration(value?: string): number | null {
   if (!value) return null;
@@ -134,7 +134,7 @@ export type RunOptions = {
 export async function run(
   agent: any,
   prompt: string,
-  schema: z.ZodTypeAny,
+  schema: z.ZodType,
   label: string,
   opts: RunOptions | number = {},
 ): Promise<any> {
@@ -145,10 +145,11 @@ export async function run(
 
   let lastErr: any;
   let quota: { retryAfterMs: number; daily: boolean } | null = null;
+  let currentPrompt = prompt;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      const res: any = await agent.generate(prompt, { structuredOutput: { schema }, ...(o.generateOptions ?? {}) });
+      const res: any = await agent.generate(currentPrompt, { structuredOutput: { schema }, ...(o.generateOptions ?? {}) });
 
       // Normal case, or the answer came back as plain text instead of an object
       const obj = res.object ?? (res.text ? salvage(res.text, schema, label, fill) : null);
@@ -185,7 +186,8 @@ export async function run(
         (status !== undefined && status >= 500) ||
         badFormat;
       if (!retryable || attempt === maxAttempts) break;   // 401, wrong model name, config errors: fail fast
-
+      if (badFormat || err?.retryable === true) currentPrompt = prompt + NUDGE;   // <-- new
+      
       let waitMs = backoff(attempt);
       if (status === 429) {
         waitMs = rateLimitWait(api);
