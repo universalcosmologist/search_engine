@@ -125,7 +125,8 @@ export const findContent = async (userMemory: string) => {
         contradicted: chk.contradicted,
         droppedQuotes: chk.dropped,
         basis: r.basis,
-        pointsTo: r.pointsTo ?? null,
+        pointsTo: chk.pointsTo,
+        capReason: chk.capReason,
         url: g.rep.url,
         alsoCoveredBy: g.members.filter(m => m !== g.rep).map(m => m.url),
         sources: g.sources,
@@ -138,14 +139,33 @@ export const findContent = async (userMemory: string) => {
 
   const status = statusOf(top);
   // Names that pointer pages mention: input for the step 6 second round
-  const learned = [...new Set(top.filter((t: any) => t.role === 'pointer' && t.pointsTo).map((t: any) => t.pointsTo))];
-
-  return {
+  const learned = [...new Set<string>(
+  top
+    .filter((t: any) =>
+      t.role === 'pointer' &&
+      typeof t.pointsTo === 'string' &&
+      t.pointsTo.length > 0
+    )
+    .map((t: any) => t.pointsTo),
+)].filter((n: string) =>
+  !top.some((t: any) =>
+    t.role !== 'pointer' &&
+    t.subject.toLowerCase().includes(
+      n.toLowerCase().split(' ').slice(0, 2).join(' ')
+    )
+  )
+);
+   return {
     status,
     top,
     learned,
     followUpQuestion: status === 'not_found' ? verdict.followUpQuestion : null,
-    trace: { /* unchanged */ },
+    trace: {
+      queries,
+      pool: unique.map(u => ({ title: u.title, url: u.url, queries: [...u.foundBy] })),
+      candidates: candidates.map(c => ({ title: c.title, url: c.url, queries: c.foundBy })),
+      setAside: setAside.map(s => ({ title: s.title, url: s.url, queries: s.foundBy })),
+    },
   }
 };
 

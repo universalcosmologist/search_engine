@@ -121,7 +121,7 @@ function evaluate(c: (typeof CASES)[number], out: any) {
     link,
     score: rank ? out.top[idx].score : null,
     returnedUrl: rank ? out.top[idx].url : null,
-    topSubjects: out.top.map((e: any) => `${e.score} [${e.role}] ${e.subject}`),
+    topSubjects: out.top.map((e: any) => `${e.score} [${e.role}] ${e.subject}${e.capReason ? `   (capped: ${e.capReason})` : ''}`),
     topCandidates: t.candidates.slice(0, 8).map((c: any) => `${c.title}  (queries ${c.queries.join(',')})`),
     learned: out.learned ?? [],
     followUp: out.followUpQuestion ?? null,

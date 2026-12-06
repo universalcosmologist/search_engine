@@ -4,16 +4,75 @@
 import { z } from 'zod';
 import { type Candidate, type Deduped, type Group,  MergeSchema, type Raw ,type TextLike} from './schema.ts';
 
-const ROLE_CAP = { itself: 10, reference: 10, coverage: 5, pointer: 3, unrelated: 1 } as const;
+export type Status = 'found' | 'probable' | 'not_found';
 
-const norm = (s: string) =>
-  s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
-
+export function statusOf(top: { score: number; role: string; queries: number }[]): Status {
+  // Coverage counts as an answer only when 3+ different queries converged on it
+  const best = top.find(t =>
+    t.role === 'itself' || t.role === 'reference' || (t.role === 'coverage' && t.queries >= 3));
+  if (!best || best.score < 6) return 'not_found';
+  return best.score >= 8 ? 'found' : 'probable';
+}
 
 const TRACKING_PARAMS = new Set([
   'fbclid', 'gclid', 'igshid', 'mc_cid', 'mc_eid', 'ref', 'ref_src',
   'feature', 'si', 'pp', 'vl', 'xstg', 'cmpid', 'spm',
 ]);
+
+const ROLE_CAP = { itself: 10, reference: 10, coverage: 7, pointer: 3, unrelated: 1 } as const;
+
+const norm = (s: string) =>
+  s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+const STOP = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'was', 'were', 'are',
+  'his', 'her', 'their', 'they', 'she', 'him', 'has', 'had', 'but', 'not', 'one']);
+const words = (s: string) => norm(s).split(' ').filter(w => w.length > 2 && !STOP.has(w));
+
+// A quote counts if it appears exactly, or if at least 70% of its meaningful words appear in the text
+function quoteSeen(quote: string, hayText: string, hayWords: Set<string>): boolean {
+  const q = norm(quote);
+  if (q.length < 4) return false;
+  if (hayText.includes(q)) return true;
+  const qw = words(quote);
+  if (qw.length < 2) return false;
+  return qw.filter(w => hayWords.has(w)).length / qw.length >= 0.7;
+}
+
+export function checkJudgement(r: any, g: Group) {
+  const hayText = norm([...g.members.map(m => m.title), ...g.evidence].join(' '));
+  const hayWords = new Set(hayText.split(' '));
+
+  // Keep an item if its quote is really in the text, or if it has no quote and the judge says it used its own knowledge
+  const keep = (items: any[]) => (items ?? []).filter(it => {
+    const q = String(it.quote ?? '').trim();
+    if (!q) return r.basis !== 'page_text';
+    return quoteSeen(q, hayText, hayWords);
+  });
+  const matched = keep(r.matched);
+  const contradicted = keep(r.contradicted);
+  const dropped = (r.matched?.length ?? 0) - matched.length;
+  const verified = matched.filter(m => String(m.quote ?? '').trim()).length;
+
+  // Start from the role cap, then lower it. capReason records the rule that set the lowest cap.
+  let cap: number = ROLE_CAP[r.role as keyof typeof ROLE_CAP] ?? 5;
+  let capReason = cap < 10 ? `role ${r.role}` : '';
+  const lower = (n: number, why: string) => { if (n < cap) { cap = n; capReason = why; } };
+
+  if (g.evidence.join(' ').trim().length < 60) lower(7, 'title only');
+  if (matched.length === 0) {
+    lower(4, 'no usable match');
+  } else {
+    if (!matched.some(m => m.factRole === 'premise')) lower(5, 'no premise fact matched');
+    if (!matched.some(m => m.high)) lower(5, 'no distinctive fact matched');
+    if (verified === 0) lower(8, 'own knowledge only');
+  }
+
+  // pointsTo must be named on the page: its first two meaningful words must appear in the text
+  const pw = words(r.pointsTo ?? '').slice(0, 2);
+  const pointsTo = pw.length && pw.every(w => hayWords.has(w)) ? r.pointsTo : null;
+
+  return { matched, contradicted, dropped, cap, capReason, pointsTo };
+}
 
 function countSources(members: Candidate[]): number {
   const independent: Candidate[] = [];
@@ -218,28 +277,4 @@ export const agreementBonus = (baseScore: number, sources: number, queries: numb
 
 
 // Enforce the judge's rules in code, because the model does not always follow them.
-export function checkJudgement(r: any, g: Group) {
-  const haystack = norm([...g.members.map(m => m.title), ...g.evidence].join(' '));
-  const quoted = (items: any[]) => items.filter(it => {
-    if (r.basis === 'own_knowledge' && !it.quote) return true;   // allowed: no quote, own knowledge
-    const q = norm(it.quote ?? '');
-    return q.length >= 4 && haystack.includes(q);                // the quote must really be in the evidence
-  });
 
-  const matched = quoted(r.matched ?? []);
-  const contradicted = quoted(r.contradicted ?? []);
-  const dropped = (r.matched?.length ?? 0) - matched.length;
-
-  let cap:number = ROLE_CAP[r.role as keyof typeof ROLE_CAP] ?? 5;
-  if (r.evidence === 'title_only') cap = Math.min(cap, 7);
-  if (matched.length === 0) cap = Math.min(cap, 4);
-
-  return { matched, contradicted, dropped, cap };
-}
-
-export type Status = 'found' | 'probable' | 'not_found';
-export function statusOf(top: { score: number; role: string }[]): Status {
-  const best = top.find(t => t.role === 'itself' || t.role === 'reference');
-  if (!best || best.score < 6) return 'not_found';
-  return best.score >= 8 ? 'found' : 'probable';
-}

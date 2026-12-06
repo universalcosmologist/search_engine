@@ -5,16 +5,27 @@ const Quoted = z.object({
   quote: z.string().describe('Exact words copied from a title or excerpt, at most 12 words'),
 });
 
+const Matched = z.object({
+  fact: z.string().describe('The remembered fact, in a few words'),
+  quote: z.string().describe('Exact words copied from a title or excerpt, at most 12 words. Empty only if you used your own knowledge'),
+  factRole: z.enum(['premise', 'inside']).describe("Copy this fact's role from the input"),
+  high: z.boolean().describe("true only if this fact's distinctiveness is 'high' in the input"),
+});
+
+const Contradicted = z.object({
+  fact: z.string(),
+  quote: z.string().describe('Exact words copied from a title or excerpt'),
+});
+
 export const JudgeSchema = z.object({
   ranked: z.array(z.object({
     id: z.number().describe('The subject id from the input'),
     role: z.enum(['itself', 'reference', 'coverage', 'pointer', 'unrelated']),
     score: z.number().describe('0 to 10'),
-    matched: z.array(Quoted),
-    contradicted: z.array(Quoted),
+    matched: z.array(Matched),
+    contradicted: z.array(Contradicted),
     basis: z.enum(['page_text', 'own_knowledge', 'both']),
-    evidence: z.enum(['usable', 'title_only']),
-    pointsTo: z.string().nullable().describe('Only for role pointer: the name of the work the page names or quotes'),
+    pointsTo: z.string().nullable().describe('Only for role pointer: the name of the work the page names, as written on the page'),
   })),
   followUpQuestion: z.string().nullable(),
 });

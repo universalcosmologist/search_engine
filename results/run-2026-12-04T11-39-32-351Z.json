@@ -1,0 +1,219 @@
+{
+  "label": "",
+  "when": "2026-12-04T11:39:32.395Z",
+  "rows": [
+    {
+      "name": "suez",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free. everyone made jokes about it",
+        "huge cargo ship stuck sideways in canal blocked world trade for week article",
+        "cargo ship sideways in canal tiny digger photo trying to free it article",
+        "cargo ship blockage halted world trade for a week ending explained article",
+        "What article covers a cargo ship stuck in a canal halting trade for a week?"
+      ],
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free. everyone made jokes about it",
+        "huge cargo ship stuck sideways in canal blocked world trade for week article",
+        "cargo ship sideways in canal tiny digger photo trying to free it article",
+        "cargo ship blockage halted world trade for a week ending explained article",
+        "What article covers a cargo ship stuck in a canal halting trade for a week?"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://www.cbsnews.com/news/suez-canal-blocked-ship-mv-ever-given-stuck-sideways",
+      "topSubjects": [
+        "10 [itself] Ever Given blockage of the Suez Canal (2021)"
+      ],
+      "topCandidates": [
+        "Suez Canal Blocked: What Really Happened to the Cargo  (queries 0)",
+        "How did one stuck ship hamper global trade? – INSITE Middle East and Islamic Studies  (queries 1,4)",
+        "Hopes and memes rest on ‘tiny’ excavator digging out Suez Canal ship - National | Globalnews.ca  (queries 2)",
+        "Intel | Cargo Ship Blocks Suez Canal for Nearly a Week, Spotlighting Trade Vulnerabilities  (queries 3,4)",
+        "Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk  (queries 0,2)",
+        "Massive cargo ship totally blocks Suez Canal after turning sideways - CBS News  (queries 1)",
+        "Cargo ship turns sideways in Egypt's Suez Canal, blocking traffic  (queries 2)",
+        "Blockage in the Suez Canal: the week world trade stopped | Revolutionary Communist International  (queries 3)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 56
+    },
+    {
+      "name": "david",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "video little kid in the back of a car after dental surgery. kid is completely out of it from the anesthesia. kid asks his dad if this was real life",
+        "little kid in car after dental surgery asks dad if real life video",
+        "kid in car after dental surgery asks dad if real life, dad filming video",
+        "kid in car after dental surgery asks dad if real life, video ending explained",
+        "What video has kid in car after dental surgery asking if life is real?"
+      ],
+      "foundByQueries": [
+        "video little kid in the back of a car after dental surgery. kid is completely out of it from the anesthesia. kid asks his dad if this was real life",
+        "little kid in car after dental surgery asks dad if real life video",
+        "kid in car after dental surgery asks dad if real life, dad filming video",
+        "kid in car after dental surgery asks dad if real life, video ending explained",
+        "What video has kid in car after dental surgery asking if life is real?"
+      ],
+      "link": "other",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
+      "topSubjects": [
+        "10 [itself] David After Dentist (viral video)"
+      ],
+      "topCandidates": [
+        "'David After Dentist' 7 years later: Learn how video helped  (queries 0,3,2,1)",
+        "boy in dental chair viral video explained  (queries 1,2,3,4,0)",
+        "The Urban Herald on Instagram: \"In 2009, a seven-year-old boy named David DeVore Jr. had just finished a dental procedure when his f…\"  (queries 0,1,4)",
+        "The Kid Who Accidentally Became an Internet Legend  (queries 1,4)",
+        "The Kid in That Viral Post-Dentist Video: Where He Is Today  (queries 2,1)",
+        "Family cashing in on 'David After Dentist' - CNN.com  (queries 4)",
+        "'David After Dentist' Star David DeVore Reflects On YouTube Fame  (queries 3,2,4)",
+        "David After Dentist  (queries 0,3)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 66
+    },
+    {
+      "name": "serial",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "not_found",
+      "role": "coverage",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "podcast episode murder from the 90s of a high school girl in Baltimore. her ex-boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
+        "90s Baltimore high school girl murder podcast episode",
+        "90s Baltimore high school girl murder payphone podcast episode",
+        "Baltimore high school girl murder ex-boyfriend convicted podcast episode",
+        "What podcast episode covers a 90s Baltimore high school girl murder?"
+      ],
+      "foundByQueries": [
+        "podcast episode murder from the 90s of a high school girl in Baltimore. her ex-boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
+        "90s Baltimore high school girl murder podcast episode",
+        "90s Baltimore high school girl murder payphone podcast episode",
+        "Baltimore high school girl murder ex-boyfriend convicted podcast episode",
+        "What podcast episode covers a 90s Baltimore high school girl murder?"
+      ],
+      "link": "-",
+      "score": 5,
+      "returnedUrl": "https://www.cnbc.com/2019/11/25/supreme-court-wont-give-adnan-syed-new-trial-in-serial-podcast-case.html",
+      "topSubjects": [
+        "5 [coverage] Supreme Court won't give Adnan Syed new trial in 'Serial' podcast case",
+        "5 [coverage] How 'Serial' shined a light on our troubled justice system | PBS News",
+        "4 [itself] Serial podcast reexamines 1999 Hae Min Lee murder case",
+        "4 [reference] Serial Podcast – Episode 1: The Alibi | Genius",
+        "3 [coverage] Best Buy Tweeted a Rather Insensitive Joke About the Serial Podcast"
+      ],
+      "topCandidates": [
+        "Best Buy Tweeted a Rather Insensitive Joke About the Serial Podcast  (queries 0)",
+        "Serial Podcast – Episode 1: The Alibi | Genius  (queries 1,4,2,3)",
+        "'Serial' Podcast Raising New Doubts On Woodlawn High School Murder Case From 1999 - CBS Baltimore  (queries 2,1,3,4)",
+        "The “Serial” story continues in a new podcast from Adnan Syed’s supporters  (queries 3)",
+        "How 'Serial' shined a light on our troubled justice system | PBS News  (queries 0,1,2)",
+        "A Good Girl's Guide to Murder reminds me of the podcast that started the true crime boom  (queries 4,1,2)",
+        "Supreme Court won't give Adnan Syed new trial in 'Serial' podcast case  (queries 0)",
+        "Adnan Syed, the murder convict featured in the podcast 'Serial,' could be released  (queries 0)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 82
+    },
+    {
+      "name": "carr-article",
+      "stage": "ranked #4",
+      "rank": 4,
+      "status": "probable",
+      "role": "itself",
+      "queriesFound": 1,
+      "queriesRun": 5,
+      "queries": [
+        "article a writer said he couldn't concentrate on long books anymore because of the internet. Nietzsche is mentioned. a typewriter is mentioned. the article ends with a scene from a space movie where a computer begs not to be shut down",
+        "writer can't concentrate on long books because of internet article",
+        "writer can't concentrate on long books because of internet Nietzsche mentioned article",
+        "writer affected by internet, article ends with space movie computer pleading shut down article",
+        "What article shows a writer blaming internet, ending with a space computer begging shutdown?"
+      ],
+      "foundByQueries": [
+        "writer can't concentrate on long books because of internet article"
+      ],
+      "link": "other",
+      "score": 4,
+      "returnedUrl": "https://en.wikipedia.org/wiki/Is_Google_Making_Us_Stupid%3F",
+      "topSubjects": [
+        "6 [reference] How Typing Transformed Nietzsche’s Consciousness | The MIT Press Reader",
+        "6 [reference] Did using the typewriter change Niezsche's philosophizing?",
+        "5 [reference] How Online Overload Harms Your Writing Career - Productive Writers",
+        "4 [itself] Is Google Making Us Stupid?",
+        "4 [itself] 2001: A Space Odyssey | Terminating the Hal 9000 | Full Scene | Warner Classics"
+      ],
+      "topCandidates": [
+        "How Typing Transformed Nietzsche’s Consciousness | The MIT Press Reader  (queries 0)",
+        "Is Google Making Us Stupid?  (queries 1)",
+        "NIETZSCHE: The Art of Not Reading (And What to Do Instead)  (queries 2)",
+        "https://sciencesensei.com/35-things-that-could-likely-happen-if-the-internet-shut-down  (queries 3)",
+        "What If the Internet Stopped Working? | Articles on WatchMojo.com  (queries 4)",
+        "Did using the typewriter change Niezsche's philosophizing?  (queries 0)",
+        "How Online Overload Harms Your Writing Career - Productive Writers  (queries 1)",
+        "Reddit - The heart of the internet  (queries 2)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 91
+    },
+    {
+      "name": "movie",
+      "stage": "never retrieved",
+      "rank": null,
+      "status": "probable",
+      "role": null,
+      "queriesFound": 0,
+      "queriesRun": 5,
+      "queries": [
+        "movie a group of friends visit an unknown place. they get followed by people with weird masks. one of the friends knocks one of them with a wooden log. they all get captured and punished one by one. the friend who hit the masked person gets brutally killed by their leader with a wooden log. another friend gets his eyes burnt with an iron rod. only ",
+        "friends wander into strange area, masked pursuers, only one girl survives movie plot explained",
+        "friends explore hidden location, masked pursuers, friend strikes one with wooden log movie recap",
+        "girl survives, father rescues her, leader later visits her house ending explained",
+        "What movie has friends in strange area, masked pursuers, lone girl rescued?"
+      ],
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "7.5 [itself] The Last Cabin (2025)",
+        "4 [coverage] The Strangers: Chapter 1 (2024) Movie Review & Ending Explained: Did They Escape the Masked Maniacs? - High On Films",
+        "3 [coverage] The Strangers: Chapter 2 (2025) Full Movie Summary & Plot Explained",
+        "2 [pointer] Trying to remember a film, I watched it on channel 4 many years ago at 1 am. All I can remember is that a pretty beat up girl tries to escape a masked man in the woods, I remember the brunette getting"
+      ],
+      "topCandidates": [
+        "Group of friends movies | Best and New films  (queries 0,1)",
+        "Friends get trapped in a deadly human experiment with only 24 hours to survive - movie explained  (queries 1)",
+        "The Last Cabin (2025) | Horror | Movie Recap  (queries 2,0)",
+        "'Year 10' Movie Ending Explained & Summary: Is The Girl Dead Or Alive?  (queries 3)",
+        "21 movies about a group of friends going on a trip... to die  (queries 4)",
+        "35 Best Horror Movies About A Group Of Friends  (queries 0)",
+        "The Strangers: Chapter 1 (2024) Movie Review & Ending Explained: Did They Escape the Masked Maniacs? - High On Films  (queries 1)",
+        "Friends (2001) Timeline – Scene-by-Scene Guide  (queries 2)"
+      ],
+      "learned": [
+        "The Descent"
+      ],
+      "followUp": null,
+      "seconds": 130
+    }
+  ]
+}
