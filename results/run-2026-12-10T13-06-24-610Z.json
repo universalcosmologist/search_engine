@@ -1,0 +1,212 @@
+{
+  "label": "",
+  "when": "2026-12-10T13:06:24.637Z",
+  "rows": [
+    {
+      "name": "suez",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free. everyone made jokes about it",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "cargo ship stuck sideways in canal blocked trade for a week digger photo article",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "What article covers cargo ship stuck sideways in canal blocking trade for week?"
+      ],
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free. everyone made jokes about it",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "cargo ship stuck sideways in canal blocked trade for a week digger photo article",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "What article covers cargo ship stuck sideways in canal blocking trade for week?"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://www.instagram.com/popular/cargo-ship-stuck-in-the-suez-canal",
+      "topSubjects": [
+        "10 [itself] 2021 Suez Canal blockage"
+      ],
+      "topCandidates": [
+        "Global trade jam worsens as huge ship could be stuck for weeks like 'beached whale'  (queries 0,2)",
+        "Suez Canal reopens after stuck cargo ship is freed - OPB  (queries 1,3)",
+        "Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk  (queries 2)",
+        "Massive container ship is wedged sideways in Egypt's Suez Canal, blocking all shipping traffic | The Week  (queries 4)",
+        "Egypt's Suez Canal still blocked as huge ship leaves global trade in a jam  (queries 0)",
+        "One Ship Blocked 12% of World Trade  (queries 1,3)",
+        "Megaship stuck sideways in Suez Canal, disrupting global trade  (queries 2)",
+        "Aground Megaship Could Block Suez Canal for Weeks - Universal Cargo  (queries 4)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 65
+    },
+    {
+      "name": "david",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "reference",
+      "queriesFound": 4,
+      "queriesRun": 5,
+      "queries": [
+        "video little kid in the back of a car after getting dental surgery. kid asks his dad if this was real life. kid is completely out of it from the anesthesia",
+        "little kid in back of car after dental surgery video",
+        "kid in car after dental surgery, out of anesthesia video",
+        "kid in car after dental surgery asks dad if this is real life video",
+        "What video shows a kid after dental surgery asking if this is real?"
+      ],
+      "foundByQueries": [
+        "little kid in back of car after dental surgery video",
+        "kid in car after dental surgery, out of anesthesia video",
+        "kid in car after dental surgery asks dad if this is real life video",
+        "What video shows a kid after dental surgery asking if this is real?"
+      ],
+      "link": "other",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
+      "topSubjects": [
+        "10 [reference] David After Dentist"
+      ],
+      "topCandidates": [
+        "boy in dental chair viral video explained  (queries 0,3,4,1)",
+        "Family cashing in on 'David After Dentist' - CNN.com  (queries 1,4)",
+        "Teen After Dental Surgery Cries | Video Footage  (queries 2,1,0)",
+        "The Kid in That Viral Post-Dentist Video: Where He Is Today  (queries 0,3)",
+        "Funny Anesthesia Video Clips for Licensing | Clip Tiger  (queries 2)",
+        "The Kid Who Accidentally Became an Internet Legend  (queries 3,4)",
+        "Is loopy dental kid video funny — or disturbing?  (queries 0,3)",
+        "Teen Says Eyes Stuck After Surgery | Video Licensing  (queries 2,1)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 76
+    },
+    {
+      "name": "serial",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "reference",
+      "queriesFound": 3,
+      "queriesRun": 5,
+      "queries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. the host questions whether he did it. her ex‑boyfriend was convicted. a lot about a payphone. a lot about a Best Buy",
+        "90s Baltimore high school girl murder, convicted ex‑boyfriend questioned podcast episode",
+        "90s Baltimore high school girl murder, payphone discussed in podcast episode",
+        "host questions ex‑boyfriend's guilt in 90s Baltimore high school girl murder podcast episode",
+        "What podcast episode covers a 90s Baltimore high school girl murder questioned by host?"
+      ],
+      "foundByQueries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. the host questions whether he did it. her ex‑boyfriend was convicted. a lot about a payphone. a lot about a Best Buy",
+        "host questions ex‑boyfriend's guilt in 90s Baltimore high school girl murder podcast episode",
+        "What podcast episode covers a 90s Baltimore high school girl murder questioned by host?"
+      ],
+      "link": "-",
+      "score": 9,
+      "returnedUrl": "https://genius.com/Serial-podcast-episode-1-the-alibi-annotated",
+      "topSubjects": [
+        "9 [reference] Serial Podcast – Episode 1: The Alibi | Genius",
+        "8.5 [reference] 'Serial' podcast releases final episode",
+        "8.5 [reference] Serial (podcast)",
+        "6.5 [coverage] Act One - This American Life"
+      ],
+      "topCandidates": [
+        "Best Theories Explaining Season One Serial Podcast  (queries 0)",
+        "'Serial' Podcast Raising New Doubts On Woodlawn High School Murder Case From 1999 - CBS Baltimore  (queries 1,2,4)",
+        "Serial Host Sarah Koenig Says She Set Out To Report, Not Exonerate : NPR  (queries 3,0)",
+        "Add More Chills to Your Walk to Class: Top 5 True Crime Podcasts — Scene+Heard  (queries 4)",
+        "A Tour of the Sites of the Serial Podcast: Woodlawn High School, Best Buy, and Leakin Park | Epiphany in Baltimore  (queries 0)",
+        "Act One - This American Life  (queries 1,3)",
+        "Adnan Syed: The ‘Serial’ Podcast Subject’s Life After Prison  (queries 2)",
+        "The Inspireist  (queries 1)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 90
+    },
+    {
+      "name": "carr-article",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 4,
+      "queriesRun": 5,
+      "queries": [
+        "article it ended with a scene from a space movie where a computer begs not to be shut down. he couldn't concentrate on long books anymore because of the internet. it brought up Nietzsche",
+        "couldn't concentrate on long books because of internet article",
+        "couldn't concentrate on long books because of internet Nietzsche article",
+        "internet prevents long book focus, ends with computer begging not shut down article",
+        "What article shows internet stopping long‑book focus, ending with computer begs not shut down?"
+      ],
+      "foundByQueries": [
+        "couldn't concentrate on long books because of internet article",
+        "couldn't concentrate on long books because of internet Nietzsche article",
+        "internet prevents long book focus, ends with computer begging not shut down article",
+        "What article shows internet stopping long‑book focus, ending with computer begs not shut down?"
+      ],
+      "link": "other",
+      "score": 10,
+      "returnedUrl": "https://www.bartleby.com/essay/Is-Google-Making-Us-Stupid-by-Nicholas-FKWYQUSVC",
+      "topSubjects": [
+        "10 [itself] Is Google Making Us Stupid?",
+        "5 [reference] The Shallows (Nicholas Carr)   (capped: no distinctive fact matched)",
+        "5 [reference] 2001: A Space Odyssey (Nietzsche analysis)   (capped: no premise fact matched)"
+      ],
+      "topCandidates": [
+        "Nietzsche's Philosophy in Stanley Kubrick's 2001: A Space Odyssey  (queries 0)",
+        "Is Google Making Us Stupid?  (queries 1,2)",
+        "NIETZSCHE: The Art of Not Reading (And What to Do Instead)  (queries 2)",
+        "The Internet Is Destroying Your Ability to Focus. Here's How to Fight Back  (queries 3)",
+        "Book Review: The Shallows: What the Internet Is Doing To Our Brains by Nicholas Carr – rochemamabolo  (queries 4,3)",
+        "How Typing Transformed Nietzsche’s Consciousness | The MIT Press Reader  (queries 0)",
+        "Loss of Concentration? Your Internet Use Might Be to Blame - Shortform Books  (queries 1)",
+        "Is Google Making Us Stupid by Nicholas Carr Essay - 936 Words | Bartleby  (queries 2)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 105
+    },
+    {
+      "name": "movie",
+      "stage": "never retrieved",
+      "rank": null,
+      "status": "not_found",
+      "role": null,
+      "queriesFound": 0,
+      "queriesRun": 5,
+      "queries": [
+        "movie a group of friends visit an unknown place and are followed by people with weird masks. one friend knocks a masked person with a wooden log",
+        "group of friends visit unknown place followed by people with weird masks",
+        "friend hits masked person wooden log, eyes burnt with iron rod plot",
+        "friend strikes masked figure with log, eyes seared by iron rod plot",
+        "What movie has friends in unknown place, masked killers, and leader at girl's house?"
+      ],
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "6 [coverage] The Last Cabin (2025) | Horror | Movie Recap",
+        "2 [coverage] Haunt | VERN'S REVIEWS on the FILMS of CINEMA"
+      ],
+      "topCandidates": [
+        "Group of friends movies | Best and New films  (queries 0)",
+        "Haunt | VERN'S REVIEWS on the FILMS of CINEMA  (queries 1)",
+        "Man struck with iron bars and shot in leg by four masked attackers in house  (queries 2)",
+        "After the Ending, I Want to Die Too #Chapter 21 - Read After the Ending, I Want to Die Too Chapter 21 Online - All Page - Novel Bin  (queries 3)",
+        "The Last Cabin (2025) | Horror | Movie Recap  (queries 4)",
+        "The Brooklyn Horror Film Festival Announces Full 2026 Lineup - Bloody Disgusting  (queries 0)",
+        "WEIRD Google Street View Moments  (queries 1)",
+        "Southeast resident recounts vicious stick assault outside his home | FOX 5 DC  (queries 2)"
+      ],
+      "learned": [],
+      "followUp": "Can you recall any specific location or setting where the friends went, such as a forest, a house, or an abandoned building?",
+      "seconds": 98
+    }
+  ]
+}

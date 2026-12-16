@@ -15,25 +15,47 @@ type Raw = { title: string; url: string; text: string; queryIdx: number };
 
 
 function baselineQuery(facts: any): string {
+  const rank: any = { high: 0, medium: 1, low: 2 };
   const picked = facts.facts
     .filter((f: any) => f.certainty === 'sure' && f.distinctiveness !== 'low')
-    .map((f: any) => String(f.text).replace(/[.\s]+$/, ''));
+    .sort((a: any, b: any) => rank[a.distinctiveness] - rank[b.distinctiveness]);
   if (!picked.length) return facts.summary;
+
   const lead = ({ movie: 'movie', tv_show: 'tv show', video: 'video', article: 'article', podcast: 'podcast episode', other: '' } as any)[facts.contentType] ?? '';
-  return `${lead} ${picked.join('. ')}`.trim().slice(0, 350);
+  const parts: string[] = [];
+  let len = lead.length;
+  for (const f of picked) {
+    const t = String(f.text).replace(/[.\s]+$/, '');
+    if (parts.length && len + t.length > 220) break;   // stop before a fact would be cut in half
+    parts.push(t);
+    len += t.length + 2;
+  }
+  return `${lead} ${parts.join('. ')}`.trim();
 }
 
 
 export const findContent = async (userMemory: string) => {
   // 1. EXTRACT
-  const facts = await run(extractor, `Person's memory:\n${userMemory}`, FactsSchema, 'EXTRACT');
+  const facts = await run(extractor, `Person's memory:\n${userMemory}`, FactsSchema, 'EXTRACT',{
+    generateOptions: { modelSettings: { temperature: 0 } },
+  });
 
   // 2. PLAN
-  const plan = await run(planner, `Facts:\n${JSON.stringify(facts)}`, PlanSchema, 'PLAN');
+  const plan = await run(planner, `Facts:\n${JSON.stringify(facts)}`, PlanSchema, 'PLAN',{
+    generateOptions: { modelSettings: { temperature: 0 } },
+  });
 
   // 3. SEARCH (round-robin so every query contributes)
   // 3. SEARCH (imporved for removing duplicates)
-    const queries: string[] = [baselineQuery(facts), ...plan.queries.map((q: any) => q.query)].slice(0, 5);
+  const seen = new Set<string>();
+  const queries: string[] = [baselineQuery(facts), ...plan.queries.map((q: any) => q.query)]
+    .filter(q => {
+      const key = q.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 5);
   const perQuery: any[][] = [];
   for (const q of queries) {
     console.log('[SEARCH]', q);
@@ -75,7 +97,9 @@ export const findContent = async (userMemory: string) => {
       })))}`,
       MergeSchema,
       'GROUP',
-      { fill: { merges: [], notSpecific: [] } },
+      { fill: { merges: [], notSpecific: [] } ,
+      generateOptions: { modelSettings: { temperature: 0 } },
+    },
     );
   } catch (err: any) {
     if (err?.quota) throw err;   // a daily-limit stop should still reach the harness
@@ -103,7 +127,9 @@ export const findContent = async (userMemory: string) => {
     })))}`,
     JudgeSchema,
     'JUDGE',
-    { fill: { followUpQuestion: null } },
+    { fill: { followUpQuestion: null },
+    generateOptions: { modelSettings: { temperature: 0, maxOutputTokens: 3000 } },
+  },
   );
 
   // 6. Map back to real URLs, enforce rules in code, then apply the agreement bonus
@@ -124,9 +150,10 @@ export const findContent = async (userMemory: string) => {
         matched: chk.matched,
         contradicted: chk.contradicted,
         droppedQuotes: chk.dropped,
-        basis: r.basis,
+        basis: chk.basis,
+        ownKnowledge: chk.own,
         pointsTo: chk.pointsTo,
-        capReason: chk.capReason,
+        capReason: r.score > chk.cap ? chk.capReason : '',
         url: g.rep.url,
         alsoCoveredBy: g.members.filter(m => m !== g.rep).map(m => m.url),
         sources: g.sources,

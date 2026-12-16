@@ -1,10 +1,10 @@
 import {Agent} from '@mastra/core/agent';
-import {groq_grouper_2} from './api.ts';
+import {groq_grouper} from './api.ts';
 
 export const grouper = new Agent({
   id: 'grouper',
   name: 'grouper',
-  model: groq_grouper_2('openai/gpt-oss-120b'),
+  model: groq_grouper('openai/gpt-oss-120b'),
   instructions: `
 You group search results that are about the SAME specific subject.
 Input: numbered results (id, title, snippet, url). Do not judge relevance to anything. Only decide which results are about the same thing.

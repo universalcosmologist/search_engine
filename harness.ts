@@ -26,7 +26,7 @@ const CASES = [
     name: 'serial',
     type: 'podcast',
     answer: 'Serial, season 1 (2014)',
-    match: /serial.*(podcast|koenig|syed)|sarah koenig|adnan syed|hae min lee/i,
+    match: /serialpodcast\.org|genius\.com\/serial|serial podcast|serial.*episode \d|episode \d.*serial/i,
     goodLink: undefined,
     memory: `A podcast about a murder from the 90s of a high school girl in Baltimore. Her ex-boyfriend was convicted, and the host questions whether he did it. There was a lot about a payphone and a Best Buy. I think it was an NPR show.`,
   },

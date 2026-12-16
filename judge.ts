@@ -1,10 +1,10 @@
-import {groq_judge_2} from './api.ts';
+import {groq_judge} from './api.ts';
 import { Agent } from '@mastra/core/agent';
 
 export const judge = new Agent({
   id: 'judge',
   name: 'judge',
-  model:groq_judge_2('openai/gpt-oss-120b'),
+  model:groq_judge('openai/gpt-oss-120b'),
     instructions: `
 You judge search results against what a person remembers.
 Input: the content type, structured facts (each with a role, certainty and distinctiveness), and numbered subjects.
@@ -43,10 +43,14 @@ EVIDENCE:
 - A snippet is a short excerpt. Missing evidence is NOT a contradiction. Only list a fact as contradicted if the page clearly says otherwise.
 - Weight sure + high-distinctiveness facts most. Low or unsure facts barely count.
 - Do not consider how many pages mention a subject. Judge only how well it matches the facts.
+- ownKnowledge: facts you know the named work contains but the excerpt does not show, as short strings, at most 3.
+  Never put these in matched. Always include this key; use an empty list if there are none.
 
 OUTPUT:
 - Return at most 5 subjects, highest score first. Omit subjects with role unrelated.
-- If the best score is below 6, give ONE followUpQuestion. It must be something the person can answer from memory
-  (not something the search results could tell you) and it must narrow things down most. Otherwise set it to null.
+- If the best score is below 6, give ONE followUpQuestion. It must be an open question the person can answer from memory
+  about something the search results cannot show: where or when it was set or seen, what people or things looked like,
+  anyone or any words they remember. Do not offer a choice between options, and never use words from the subject
+  titles or excerpts in the question. Otherwise set it to null.
 `,
 });

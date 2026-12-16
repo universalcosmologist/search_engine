@@ -1,20 +1,15 @@
 import z from 'zod';
 
-const Quoted = z.object({
+const Contradicted = z.object({
   fact: z.string(),
-  quote: z.string().describe('Exact words copied from a title or excerpt, at most 12 words'),
+  quote: z.string().describe('Exact words copied from a title or excerpt'),
 });
 
 const Matched = z.object({
   fact: z.string().describe('The remembered fact, in a few words'),
-  quote: z.string().describe('Exact words copied from a title or excerpt, at most 12 words. Empty only if you used your own knowledge'),
+  quote: z.string().describe('Exact words copied from a title or excerpt, at most 12 words. Never empty'),
   factRole: z.enum(['premise', 'inside']).describe("Copy this fact's role from the input"),
   high: z.boolean().describe("true only if this fact's distinctiveness is 'high' in the input"),
-});
-
-const Contradicted = z.object({
-  fact: z.string(),
-  quote: z.string().describe('Exact words copied from a title or excerpt'),
 });
 
 export const JudgeSchema = z.object({
@@ -23,8 +18,9 @@ export const JudgeSchema = z.object({
     role: z.enum(['itself', 'reference', 'coverage', 'pointer', 'unrelated']),
     score: z.number().describe('0 to 10'),
     matched: z.array(Matched),
+    ownKnowledge: z.array(z.string())
+      .describe('Remembered facts you know this work contains but the excerpt does not show. At most 3, short'),
     contradicted: z.array(Contradicted),
-    basis: z.enum(['page_text', 'own_knowledge', 'both']),
     pointsTo: z.string().nullable().describe('Only for role pointer: the name of the work the page names, as written on the page'),
   })),
   followUpQuestion: z.string().nullable(),
@@ -46,7 +42,7 @@ export const FactsSchema = z.object({
 export const PlanSchema = z.object({
   queries: z.array(z.object({
     query: z.string(),
-    kind: z.enum(['premise', 'premise_plus_detail', 'outcome', 'question']),
+    kind: z.enum(['premise', 'premise_plus_detail', 'outcome', 'question', 'anchors', 'synonyms']),
   })),
 });
 

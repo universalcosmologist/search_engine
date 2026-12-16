@@ -1,0 +1,213 @@
+{
+  "label": "",
+  "when": "2026-12-06T16:41:35.378Z",
+  "rows": [
+    {
+      "name": "suez",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "article a huge cargo ship got stuck sideways in a canal and blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade article",
+        "huge cargo ship stuck sideways in canal blocked world trade tiny digger photo article",
+        "huge cargo ship stuck in canal blocked world trade week ending article",
+        "What article describes a huge cargo ship stuck sideways in a canal blocking trade?"
+      ],
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal and blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade article",
+        "huge cargo ship stuck sideways in canal blocked world trade tiny digger photo article",
+        "huge cargo ship stuck in canal blocked world trade week ending article",
+        "What article describes a huge cargo ship stuck sideways in a canal blocking trade?"
+      ],
+      "link": "-",
+      "score": 8.5,
+      "returnedUrl": "https://metro.co.uk/2021/03/24/suez-canal-blocked-by-enormous-cargo-ship-blown-sideways-in-the-wind-14295768",
+      "topSubjects": [
+        "8.5 [itself] Ever Given blockage of the Suez Canal"
+      ],
+      "topCandidates": [
+        "Suez Canal reopens after stuck cargo ship is freed | AP News  (queries 0)",
+        "One Ship Blocked 12% of World Trade  (queries 1)",
+        "Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk  (queries 2)",
+        "After Blocking Suez Canal for Nearly a Week, Massive Cargo Ship Is Set Free – NBC 5 Dallas-Fort Worth  (queries 3)",
+        "The Ever Given, more than just a big ship stuck in the Suez Canal | Cainz  (queries 4)",
+        "Crews race to dislodge massive ship blocking Suez Canal as it disrupts global shipping - WBAL  (queries 0)",
+        "Massive cargo ship totally blocks Suez Canal after turning sideways - CBS News  (queries 1,4,2)",
+        "Suez Canal blocked by enormous cargo ship blown sideways in the wind | Metro News  (queries 2,1)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 56
+    },
+    {
+      "name": "david",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 4,
+      "queriesRun": 5,
+      "queries": [
+        "video a little kid in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the kid asks his dad if this was real life. the dad was filming him",
+        "kid in car after dental surgery asks dad if this is real life video",
+        "kid in car after dental surgery asks if this is real life, filmed video",
+        "kid asks dad whether this is real life following dental surgery video",
+        "What video shows a little kid, still under anesthesia, in the back of a car asking his dad if this is real life?"
+      ],
+      "foundByQueries": [
+        "video a little kid in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the kid asks his dad if this was real life. the dad was filming him",
+        "kid in car after dental surgery asks dad if this is real life video",
+        "kid in car after dental surgery asks if this is real life, filmed video",
+        "kid asks dad whether this is real life following dental surgery video"
+      ],
+      "link": "other",
+      "score": 10,
+      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
+      "topSubjects": [
+        "10 [itself] David After Dentist"
+      ],
+      "topCandidates": [
+        "'David After Dentist' 7 years later: Learn how video helped  (queries 0)",
+        "boy in dental chair viral video explained  (queries 1,3,0,2)",
+        "The Kid Who Accidentally Became an Internet Legend  (queries 2,1,3)",
+        "The Urban Herald on Instagram: \"In 2009, a seven-year-old boy named David DeVore Jr. had just finished a dental procedure when his f…\"  (queries 4,3,1)",
+        "Tot Boy Claims He's Fourteen | UGC Video Clip | Clip Tiger  (queries 4)",
+        "Is loopy dental kid video funny — or disturbing?  (queries 0,3,4)",
+        "Family cashing in on 'David After Dentist' - CNN.com  (queries 2)",
+        "Teen on Anesthesia Math Advice | Stock Video Footage  (queries 4)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 82
+    },
+    {
+      "name": "serial",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex-boyfriend was convicted. the host questions whether he did it. a lot about a payphone",
+        "1990s Baltimore high school girl murder podcast episode",
+        "Baltimore high school murder 1990s payphone detail podcast episode",
+        "Baltimore teen murder 1990s ex‑boyfriend convicted podcast episode",
+        "What podcast episode discusses the 1990s Baltimore high school girl murder?"
+      ],
+      "foundByQueries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex-boyfriend was convicted. the host questions whether he did it. a lot about a payphone",
+        "1990s Baltimore high school girl murder podcast episode",
+        "Baltimore high school murder 1990s payphone detail podcast episode",
+        "Baltimore teen murder 1990s ex‑boyfriend convicted podcast episode",
+        "What podcast episode discusses the 1990s Baltimore high school girl murder?"
+      ],
+      "link": "-",
+      "score": 9,
+      "returnedUrl": "https://genius.com/Serial-podcast-episode-7-the-opposite-of-the-prosecution-annotated",
+      "topSubjects": [
+        "9 [itself] Serial Podcast – Episode 7: The Opposite of the Prosecution | Genius",
+        "7.5 [itself] Murder: True Crime Stories podcast | Listen online for free",
+        "4 [coverage] 'Serial' podcast reinvigorates 1999 teen murder case - WBAL   (capped: no usable match)",
+        "2 [pointer] 'Serial' Podcast Raising New Doubts On Woodlawn High School Murder Case From 1999 - CBS Baltimore   (capped: role pointer)",
+        "2 [pointer] A Good Girl's Guide to Murder reminds me of the podcast that started the true crime boom   (capped: role pointer)"
+      ],
+      "topCandidates": [
+        "Murder: True Crime Stories podcast | Listen online for free  (queries 0,4,3,1)",
+        "A Good Girl's Guide to Murder reminds me of the podcast that started the true crime boom  (queries 1)",
+        "'Serial' Podcast Raising New Doubts On Woodlawn High School Murder Case From 1999 - CBS Baltimore  (queries 2,3,1,0,4)",
+        "Serial Podcast – Episode 7: The Opposite of the Prosecution | Genius  (queries 0,1,4)",
+        "A Review of The Serial Podcast: Unraveling the Story of a Baltimore Murder Free Essay Example  (queries 2)",
+        "Baltimore Teen’s Murder Re-Examined in New Podcast - Baltimore Magazine  (queries 0,2,3)",
+        "'Serial' podcast reinvigorates 1999 teen murder case - WBAL  (queries 3,1,2)",
+        "How 'Serial' shined a light on our troubled justice system | PBS News  (queries 4)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 79
+    },
+    {
+      "name": "carr-article",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "probable",
+      "role": "itself",
+      "queriesFound": 1,
+      "queriesRun": 5,
+      "queries": [
+        "article the writer said he couldn't concentrate on long books anymore because of the internet. it brought up Nietzsche. it brought up a typewriter. it ended with a scene from a space movie where a computer begs not to be shut down",
+        "author says internet prevents reading lengthy novels article",
+        "internet hampers author, includes Nietzsche discussion article",
+        "author struggles with long novels, concludes with computer pleading shutdown article",
+        "What article covers a writer who blames the internet for short attention?"
+      ],
+      "foundByQueries": [
+        "article the writer said he couldn't concentrate on long books anymore because of the internet. it brought up Nietzsche. it brought up a typewriter. it ended with a scene from a space movie where a computer begs not to be shut down"
+      ],
+      "link": "other",
+      "score": 7.5,
+      "returnedUrl": "https://www.bartleby.com/essay/Is-Google-Making-Us-Stupid-by-Nicholas-FKWYQUSVC",
+      "topSubjects": [
+        "7.5 [itself] Is Google Making Us Stupid?"
+      ],
+      "topCandidates": [
+        "Is Google Making Us Stupid?  (queries 0)",
+        "Internet spells end of long, complex literary novels, says author Tim Parks | The Independent | The Independent  (queries 1,3)",
+        "Nietzsche: Philosophical Psychology | Internet Encyclopedia of Philosophy  (queries 2)",
+        "Novelist's Nightmare: When Half a Chapter Vanishes – Is the Pain Essential?  (queries 3)",
+        "Liza Monroy | Fiction for Short Attention Spans: Creating Engaging Stories In (And For) Our Era of Distraction - Fresh Fiction  (queries 4)",
+        "Is Google Making Us Stupid by Nicholas Carr Essay - 936 Words | Bartleby  (queries 0)",
+        "Reddit - The heart of the internet  (queries 2)",
+        "Batman Writer Blames NETFLIX for Low Comic Book Sales?!  (queries 4)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 96
+    },
+    {
+      "name": "movie",
+      "stage": "never retrieved",
+      "rank": null,
+      "status": "not_found",
+      "role": null,
+      "queriesFound": 0,
+      "queriesRun": 5,
+      "queries": [
+        "movie a group of friends visit an unknown place. they get followed by people with weird masks. one of the friends knocks one of them with a wooden log. they all get captured and punished one by one. the friend who hit the masked person gets brutally killed by their leader with a wooden log. another friend gets his eyes burnt with an iron rod. only ",
+        "group of friends visit unknown place, followed by masked people, captured movie plot explained",
+        "friends visit place, masked stalkers, friend hits another with wooden log, captured movie recap",
+        "only one girl survives, leader and masked group later visit her house ending explained",
+        "What movie has friends in place, masked pursuers, one girl survives, leader visits her house?"
+      ],
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "6 [coverage] The Strangers:Chapter 1 Movie Explained In English |Movie Synopsis | 3 Masked People Enter Your Room   (capped: role coverage)",
+        "5 [coverage] Haunt ending explained | What happens to the masked killers? | Radio Times   (capped: no distinctive fact matched)",
+        "3 [reference] The Strangers | Moviepedia | Fandom   (capped: no usable match)",
+        "2 [reference] The Empty Man Plot Summary & Ending Explained | What's After the Movie   (capped: no usable match)",
+        "2 [coverage] The Last Cabin (2025) | Horror | Movie Recap   (capped: no usable match)"
+      ],
+      "topCandidates": [
+        "35 Best Horror Movies About A Group Of Friends  (queries 0)",
+        "The Strangers:Chapter 1 Movie Explained In English |Movie Synopsis | 3 Masked People Enter Your Room  (queries 1)",
+        "Evil Things  (queries 2)",
+        "'Year 10' Movie Ending Explained & Summary: Is The Girl Dead Or Alive?  (queries 3)",
+        "The Last Cabin (2025) | Horror | Movie Recap  (queries 4,2,0)",
+        "21 movies about a group of friends going on a trip... to die  (queries 0,4)",
+        "Group of friends movies | Best and New films  (queries 1,0)",
+        "Best Movies Like The Blackening | BestSimilar  (queries 2)"
+      ],
+      "learned": [],
+      "followUp": "Was the setting where the friends were attacked a cabin or house in the woods?",
+      "seconds": 77
+    }
+  ]
+}

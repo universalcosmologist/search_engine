@@ -80,6 +80,16 @@ function parseLoose(text: string): any | null {
   return null;
 }
 
+// Mastra throws when the model stops at the length limit, even if the JSON it produced is complete
+function findTruncated(err: any): string | null {
+  for (let e = err, depth = 0; e && depth < 5; e = e.cause ?? e.error, depth++) {
+    if (e.id === 'STRUCTURED_OUTPUT_TRUNCATED' || e.details?.finishReason === 'length') {
+      return typeof e.details?.value === 'string' ? e.details.value : '';
+    }
+  }
+  return null;
+}
+
 // Clean up arrays of objects:
 //  1. an entry that is an object written as a string ("{ \"subject\": ... }") is parsed back into an object
 //  2. any other entry that is not an object (stray "", ":", null, numbers) is dropped
@@ -167,6 +177,17 @@ export async function run(
       const api = findApiError(err);
       const status: number | undefined = api?.statusCode;
       const body: { code?: string; message?: string; failed?: string } = api ? readBody(api) : {};
+
+            // 0. The model hit the length limit: the text it produced may still be a complete, valid answer
+      const cut = findTruncated(err);
+      if (cut !== null) {
+        const saved = cut ? salvage(cut, schema, label, fill) : null;
+        if (saved) {
+          console.log(`\n[${label}]`, JSON.stringify(saved, null, 2));
+          return saved;
+        }
+        err.retryable = true;   // otherwise let the next attempt try again
+      }
 
       // 1. The model answered but Groq rejected the format: try to rescue that answer
       if (body.failed) {

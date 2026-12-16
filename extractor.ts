@@ -1,10 +1,10 @@
-import {groq_2} from './api.ts';
+import {groq} from './api.ts';
 import { Agent } from '@mastra/core/agent';
 
 export const extractor = new Agent({
   id: 'extractor',
   name: 'extractor',
-  model: groq_2('openai/gpt-oss-120b'),
+  model: groq('openai/gpt-oss-120b'),
   instructions: `
 You turn a person's vague memory of something they once saw, heard or read into structured facts.
 The thing can be a movie, TV show, video, article, podcast or anything else.
@@ -29,7 +29,8 @@ Fields:
 Rules:
 - Use ONLY what the person said. Never add or guess details (setting, genre, era, names).
 - Never write the content type as a fact ("it was a movie").
-- A shocking or graphic detail is not automatically distinctive. Rate it by whether pages about the work would mention it.
+- A shocking or graphic detail is not automatically distinctive, except in a movie or TV show (next rule). Otherwise rate it by whether pages about the work would mention it.
+- For a movie or TV show, the specific plot events (a particular death, injury, escape, rescue, twist or final scene) are what identify it: rate them "high". The generic setup (friends, a trip, someone in a mask) is "medium" or "low".
 - A person, object or work that is only mentioned inside the work is "inside", however famous it is.
 
 Examples (unrelated to your real input; they only show the format and the reasoning):

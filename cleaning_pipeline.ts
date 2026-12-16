@@ -42,36 +42,36 @@ export function checkJudgement(r: any, g: Group) {
   const hayText = norm([...g.members.map(m => m.title), ...g.evidence].join(' '));
   const hayWords = new Set(hayText.split(' '));
 
-  // Keep an item if its quote is really in the text, or if it has no quote and the judge says it used its own knowledge
+  // A match counts only if it has a quote that really appears in the text
   const keep = (items: any[]) => (items ?? []).filter(it => {
     const q = String(it.quote ?? '').trim();
-    if (!q) return r.basis !== 'page_text';
-    return quoteSeen(q, hayText, hayWords);
+    return q !== '' && quoteSeen(q, hayText, hayWords);
   });
-  const matched = keep(r.matched);
-  const contradicted = keep(r.contradicted);
-  const dropped = (r.matched?.length ?? 0) - matched.length;
-  const verified = matched.filter(m => String(m.quote ?? '').trim()).length;
 
-  // Start from the role cap, then lower it. capReason records the rule that set the lowest cap.
+  const claimed = (r.matched ?? []).slice(0, 3);
+  const matched = keep(claimed);
+  const contradicted = keep(r.contradicted);
+  const dropped = claimed.length - matched.length;
+  const own: string[] = (r.ownKnowledge ?? []).slice(0, 3);
+  const basis = matched.length && own.length ? 'both' : matched.length ? 'page_text' : 'own_knowledge';
+
   let cap: number = ROLE_CAP[r.role as keyof typeof ROLE_CAP] ?? 5;
   let capReason = cap < 10 ? `role ${r.role}` : '';
   const lower = (n: number, why: string) => { if (n < cap) { cap = n; capReason = why; } };
 
   if (g.evidence.join(' ').trim().length < 60) lower(7, 'title only');
   if (matched.length === 0) {
-    lower(4, 'no usable match');
+    // Own knowledge alone can reach 5 at most, so it can never produce "probable" or "found"
+    own.length ? lower(5, 'own knowledge only') : lower(4, 'no usable match');
   } else {
     if (!matched.some(m => m.factRole === 'premise')) lower(5, 'no premise fact matched');
     if (!matched.some(m => m.high)) lower(5, 'no distinctive fact matched');
-    if (verified === 0) lower(8, 'own knowledge only');
   }
 
-  // pointsTo must be named on the page: its first two meaningful words must appear in the text
   const pw = words(r.pointsTo ?? '').slice(0, 2);
   const pointsTo = pw.length && pw.every(w => hayWords.has(w)) ? r.pointsTo : null;
 
-  return { matched, contradicted, dropped, cap, capReason, pointsTo };
+  return { matched, contradicted, dropped, cap, capReason, pointsTo, basis, own };
 }
 
 function countSources(members: Candidate[]): number {
@@ -272,8 +272,10 @@ export const agreementBonus = (baseScore: number, sources: number, queries: numb
   // Many pages from ONE query is not agreement; the query may simply be biased
   if (baseScore < 4 || queries < 2) return 0;
   const extra = (queries - 1) + Math.max(0, sources - 1);
-  return Math.min(1.5, 0.5 * extra);
-}
+  const raw = Math.min(1.5, 0.5 * extra);
+  // One page seen by several queries is weak agreement, since the queries share words. Only other sites count as strong.
+  return sources < 2 ? Math.min(raw, 0.5) : raw;
+};
 
 
 // Enforce the judge's rules in code, because the model does not always follow them.
