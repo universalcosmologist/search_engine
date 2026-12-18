@@ -1,0 +1,566 @@
+{
+  "label": "",
+  "when": "2026-12-16T14:37:34.485Z",
+  "rows": [
+    {
+      "name": "suez#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "huge cargo ship stuck sideways in canal photo tiny digger digging it free article",
+        "huge cargo ship stuck sideways in canal caused week-long world trade blockage article",
+        "What article describes a huge cargo ship stuck sideways in a canal that blocked world trade for a week?"
+      ],
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "huge cargo ship stuck sideways in canal photo tiny digger digging it free article",
+        "huge cargo ship stuck sideways in canal caused week-long world trade blockage article",
+        "What article describes a huge cargo ship stuck sideways in a canal that blocked world trade for a week?"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://www.express.co.uk/news/world/1414822/suez-canal-blocked-ship-stuck-crisis-pictures-crane-rescue",
+      "topSubjects": [
+        "10 [itself] Ever Given blockage in the Suez Canal (2021)"
+      ],
+      "topCandidates": [
+        "Global trade jam worsens as huge ship could be stuck for weeks like 'beached whale'  (queries 0,1)",
+        "Hopes and memes rest on ‘tiny’ excavator digging out Suez Canal ship - National | Globalnews.ca  (queries 2)",
+        "Crews race to dislodge massive ship blocking Suez Canal as it disrupts global shipping - WBAL  (queries 3,1,0)",
+        "Giant container ship that blocked Suez Canal is finally free  (queries 4)",
+        "Suez Canal reopens after stuck cargo ship is freed - OPB  (queries 0,1)",
+        "Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk  (queries 2)",
+        "Tea, cattle and furniture stuck in the Suez Canal. What else affects us?  (queries 3)",
+        "Suez Canal blocked by enormous cargo ship blown sideways in the wind | Metro News  (queries 4)"
+      ],
+      "groupsCol": "15>1",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Ever Given blockage in the Suez Canal (2021) (15 pages): all results describe the same March 2021 incident where the container ship Ever Given blocked the Suez Canal"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 60
+    },
+    {
+      "name": "suez#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "cargo ship stuck sideways in canal blocked world trade week tiny digger photo article",
+        "world trade blocked for a week by cargo ship stuck in canal article",
+        "What article covers a cargo ship stuck in a canal blocking trade?"
+      ],
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade for a week article",
+        "cargo ship stuck sideways in canal blocked world trade week tiny digger photo article",
+        "world trade blocked for a week by cargo ship stuck in canal article",
+        "What article covers a cargo ship stuck in a canal blocking trade?"
+      ],
+      "link": "-",
+      "score": 10,
+      "returnedUrl": "https://www.cbsnews.com/news/suez-canal-blocked-ship-mv-ever-given-stuck-sideways",
+      "topSubjects": [
+        "10 [itself] Ever Given blockage in the Suez Canal (March 2021)"
+      ],
+      "topCandidates": [
+        "Global trade jam worsens as huge ship could be stuck for weeks like 'beached whale'  (queries 0,1)",
+        "Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk  (queries 2)",
+        "Suez Canal reopens after stuck cargo ship is freed - OPB  (queries 3,0,1,4)",
+        "Medium  (queries 4)",
+        "Suez Canal: How Did One Stuck Ship Freeze World Trade?  (queries 2)",
+        "How did a ship get stuck in the Suez Canal?  (queries 3,0)",
+        "That Mega Cargo Ship Stuck In The Suez Canal Drew A Huge Penis In The Ocean Before Blocking Major Trade Route [UPDATED]  (queries 4)",
+        "Egypt's Suez Canal still blocked as huge ship leaves global trade in a jam  (queries 0,1)"
+      ],
+      "groupsCol": "15>2",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Ever Given blockage in the Suez Canal (March 2021) (14 pages): all results describe the March 2021 Ever Given container ship blocking the Suez Canal"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 68
+    },
+    {
+      "name": "suez#3",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "not_found",
+      "role": "coverage",
+      "queriesFound": 5,
+      "queriesRun": 5,
+      "queries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade week article",
+        "cargo ship stuck sideways in canal blocked world trade week tiny digger photo article",
+        "cargo ship stuck sideways in canal caused week-long world trade blockage article",
+        "What article covers a cargo ship stuck in a canal blocking trade?"
+      ],
+      "foundByQueries": [
+        "article a huge cargo ship got stuck sideways in a canal. it blocked world trade for about a week. there was a photo of a tiny digger trying to dig it free",
+        "huge cargo ship stuck sideways in canal blocked world trade week article",
+        "cargo ship stuck sideways in canal blocked world trade week tiny digger photo article",
+        "cargo ship stuck sideways in canal caused week-long world trade blockage article",
+        "What article covers a cargo ship stuck in a canal blocking trade?"
+      ],
+      "link": "-",
+      "score": 5.5,
+      "returnedUrl": "https://www.cbsnews.com/news/suez-canal-blocked-ship-mv-ever-given-stuck-sideways",
+      "topSubjects": [
+        "5.5 [coverage] Suez Canal blockage (2021)"
+      ],
+      "topCandidates": [
+        "Global trade jam worsens as huge ship could be stuck for weeks like 'beached whale'  (queries 0,1,3)",
+        "Massive cargo ship totally blocks Suez Canal after turning sideways - CBS News  (queries 1)",
+        "Suez Canal blocked: Tiny digger sent to rescue stuck container ship | World | News | Express.co.uk  (queries 2)",
+        "suez canal blockage 2021  (queries 3)",
+        "Medium  (queries 4)",
+        "Suez Canal reopens after stuck cargo ship is freed - OPB  (queries 0,4)",
+        "Egypt's Suez Canal still blocked as huge ship leaves global trade in a jam  (queries 1,0)",
+        "Suez Canal: How Did One Stuck Ship Freeze World Trade?  (queries 2,3)"
+      ],
+      "groupsCol": "15>1",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Suez Canal blockage (2021) (15 pages): all results describe the March 2021 Ever Given incident where a huge cargo ship blocked the Suez Canal"
+      ],
+      "learned": [],
+      "followUp": "What was the name of the ship that got stuck?",
+      "seconds": 77
+    },
+    {
+      "name": "david#1",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "reference",
+      "queriesFound": 4,
+      "queriesRun": 5,
+      "queries": [
+        "video a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the kid asks his dad if this was real life. the dad is filming the kid",
+        "little kid in car dental surgery out of anesthesia asks dad if real life",
+        "little kid in car after dental surgery out of anesthesia dad filming him",
+        "kid asks dad if this is real life while dad keeps filming",
+        "What video shows a little kid in the back of a car after dental surgery, out of anesthesia, asking his dad if this is real life while being filmed?"
+      ],
+      "foundByQueries": [
+        "video a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the kid asks his dad if this was real life. the dad is filming the kid",
+        "little kid in car dental surgery out of anesthesia asks dad if real life",
+        "little kid in car after dental surgery out of anesthesia dad filming him",
+        "What video shows a little kid in the back of a car after dental surgery, out of anesthesia, asking his dad if this is real life while being filmed?"
+      ],
+      "link": "other",
+      "score": 8.5,
+      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
+      "topSubjects": [
+        "8.5 [reference] David After Dentist"
+      ],
+      "topCandidates": [
+        "Is loopy dental kid video funny — or disturbing?  (queries 0,2)",
+        "David After Dentist - Wikipedia  (queries 1,0,2)",
+        "Family cashing in on 'David After Dentist' - CNN.com  (queries 2,4)",
+        "Masternao Yang on Facebook: \"This kid Mickey comes walking into our room out of nowhere and asks, “Dad, are you my real dad?” 😳🤣😂…\"  (queries 3)",
+        "The Kid Who Accidentally Became an Internet Legend  (queries 4)",
+        "What does it mean when a little kid asks about somebody like for example dad why this person is this or that? - Quora  (queries 3)",
+        "'David After Dentist' 7 years later: Learn how video helped  (queries 4)",
+        "The Kid in That Viral Post-Dentist Video: Where He Is Today  (queries 0,4)"
+      ],
+      "groupsCol": "15>7",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "David After Dentist (9 pages): all results describe the same viral video of 7‑year‑old David DeVore after dental anesthesia"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 64
+    },
+    {
+      "name": "david#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "itself",
+      "queriesFound": 3,
+      "queriesRun": 5,
+      "queries": [
+        "video the kid asks his dad if this was real life. a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia",
+        "kid asks dad if this was real life video",
+        "kid asks dad if this was real life car after dental surgery video",
+        "kid asks dad if this was real life completely out of anesthesia video",
+        "What video has a kid asking his dad if this is real life?"
+      ],
+      "foundByQueries": [
+        "video the kid asks his dad if this was real life. a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia",
+        "kid asks dad if this was real life car after dental surgery video",
+        "kid asks dad if this was real life completely out of anesthesia video"
+      ],
+      "link": "other",
+      "score": 8.5,
+      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
+      "topSubjects": [
+        "8.5 [itself] David After Dentist"
+      ],
+      "topCandidates": [
+        "The Kid Who Accidentally Became an Internet Legend  (queries 0,2)",
+        "kid asking question meme  (queries 1,4)",
+        "David After Dentist - Wikipedia  (queries 3,2,0)",
+        "A Child Ask His Dad Whats A Man | TikTok  (queries 4,1)",
+        "'David After Dentist' 7 years later: Learn how video helped  (queries 0,3)",
+        "‘Kaan Mein Baali Pehni Hai?’: Delhi Man’s Epic Reaction To Daughter’s Boyfriend Is Trending — ‘Dads From Parallel Universe’ | Viral News - News18  (queries 1)",
+        "David After Dentist  (queries 2)",
+        "funny moments after anesthesia  (queries 3)"
+      ],
+      "groupsCol": "15>8",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "David After Dentist (8 pages): titles and snippets refer to the same 2008 viral video of 7‑year‑old David DeVore Jr. after a dentist visit"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 82
+    },
+    {
+      "name": "david#3",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "found",
+      "role": "reference",
+      "queriesFound": 3,
+      "queriesRun": 5,
+      "queries": [
+        "video the kid asks his dad if this was real life. a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the dad is filming him",
+        "kid asks dad if this was real life video",
+        "kid asks dad if this was real life car after dental surgery video",
+        "kid asks dad if this was real life completely out of anesthesia video",
+        "What video has a kid asking his dad if this is real life?"
+      ],
+      "foundByQueries": [
+        "video the kid asks his dad if this was real life. a little kid is in the back of a car after dental surgery. the kid is completely out of it from the anesthesia. the dad is filming him",
+        "kid asks dad if this was real life car after dental surgery video",
+        "kid asks dad if this was real life completely out of anesthesia video"
+      ],
+      "link": "other",
+      "score": 9.5,
+      "returnedUrl": "https://www.youtube.com/watch?v=itBBMehKnfU",
+      "topSubjects": [
+        "9.5 [reference] David After Dentist (viral video, 2008)"
+      ],
+      "topCandidates": [
+        "'David After Dentist' 7 years later: Learn how video helped  (queries 0,3)",
+        "kid asking question meme  (queries 1,4)",
+        "The Kid Who Accidentally Became an Internet Legend  (queries 2)",
+        "David After Dentist - Wikipedia  (queries 3,2,0)",
+        "A Child Ask His Dad Whats A Man | TikTok  (queries 4,1)",
+        "The Kid in That Viral Post-Dentist Video: Where He Is Today  (queries 0)",
+        "‘Kaan Mein Baali Pehni Hai?’: Delhi Man’s Epic Reaction To Daughter’s Boyfriend Is Trending — ‘Dads From Parallel Universe’ | Viral News - News18  (queries 1)",
+        "David After Dentist  (queries 2)"
+      ],
+      "groupsCol": "15>7",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "David After Dentist (viral video, 2008) (9 pages): title or snippet references the same 2008 viral video 'David After Dentist' (e.g., titles include the name, snippets describe the same boy, dentist visit, and questions)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 83
+    },
+    {
+      "name": "serial#1",
+      "stage": "grouped, not ranked",
+      "rank": null,
+      "status": "found",
+      "role": null,
+      "queriesFound": 2,
+      "queriesRun": 5,
+      "queries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex‑boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
+        "murder of a 1990s Baltimore high school girl, ex‑boyfriend convicted, host doubts guilt",
+        "Baltimore 1990s high school girl murder, ex‑boyfriend convicted, host doubts, includes payphone",
+        "host doubts ex‑boyfriend's guilt in 1990s Baltimore high school girl murder podcast episode",
+        "What podcast episode covers a 1990s Baltimore school murder and questions the convicted ex‑boyfriend?"
+      ],
+      "foundByQueries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex‑boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
+        "What podcast episode covers a 1990s Baltimore school murder and questions the convicted ex‑boyfriend?"
+      ],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "9 [reference] Murder of Hae Min Lee (1999) — solved · Baltimore, Maryland",
+        "9 [reference] Adnan Syed | A&E",
+        "9 [reference] _Serial_ (podcast) — Grokipedia"
+      ],
+      "topCandidates": [
+        "Best Theories Explaining Season One Serial Podcast  (queries 0)",
+        "Adnan Syed: The Murder Of Hae Min Lee | ipl.org  (queries 1)",
+        "True crime cases from the 1990s: 371 files, mapped | Casepin  (queries 2,1)",
+        "Serial Host Sarah Koenig Says She Set Out To Report, Not Exonerate : NPR  (queries 3,0,4,1)",
+        "Adnan Syed: Serial podcast key moments and evidence that didn't stack up | Metro News  (queries 4)",
+        "Serial Host Sarah Koenig Says She Set Out To Report, Not Exonerate | NCPR News  (queries 0,3)",
+        "'Serial' Podcast Raising New Doubts On Woodlawn High School Murder Case From 1999 - CBS Baltimore  (queries 2,4)",
+        "Murder of Hae Min Lee (1999) — solved · Baltimore, Maryland  (queries 1)"
+      ],
+      "groupsCol": "15>13",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Serial Host Sarah Koenig Says She Set Out To Report, Not Exonerate (2 pages): identical title and same interview content (both are transcripts/articles of the same NPR interview)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 201
+    },
+    {
+      "name": "serial#2",
+      "stage": "ranked #1",
+      "rank": 1,
+      "status": "not_found",
+      "role": "coverage",
+      "queriesFound": 1,
+      "queriesRun": 5,
+      "queries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex-boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy",
+        "murder of a high school girl in Baltimore in the 90s",
+        "murder of a Baltimore high school girl in the 90s payphone",
+        "Baltimore high school girl's 90s murder leads to ex‑boyfriend conviction",
+        "What podcast covers the 90s Baltimore high school girl murder and conviction?"
+      ],
+      "foundByQueries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex-boyfriend was convicted. the host questions whether he did it. a lot about a payphone. a lot about a Best Buy"
+      ],
+      "link": "-",
+      "score": 7,
+      "returnedUrl": "https://www.huffpost.com/entry/serial-best-buy_n_6302900",
+      "topSubjects": [
+        "7 [coverage] Serial (podcast)"
+      ],
+      "topCandidates": [
+        "Best Theories Explaining Season One Serial Podcast  (queries 0)",
+        "Killing of Susan Poupart (1990) — unsolved case  (queries 1,2)",
+        "Murder of Hae Min Lee (1999) — solved · Baltimore, Maryland  (queries 3)",
+        "How 'Serial' shined a light on our troubled justice system | PBS News  (queries 4)",
+        "Serial Host Sarah Koenig Says She Set Out To Report, Not Exonerate : NPR  (queries 0)",
+        "Murder of Carolyn Wasilewski  (queries 1,2)",
+        "Hae Min Lee: Solved Homicide (1999) | ColdCaseIndex  (queries 3)",
+        "Hae Min Lee's family 'quite hopeless' someone will be brought to justice, attorney  (queries 4)"
+      ],
+      "groupsCol": "15>12",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Serial (podcast) (4 pages): titles all reference the Serial podcast (Season One)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 82
+    },
+    {
+      "name": "serial#3",
+      "stage": "never retrieved",
+      "rank": null,
+      "status": "found",
+      "role": null,
+      "queriesFound": 0,
+      "queriesRun": 5,
+      "queries": [
+        "podcast episode a murder from the 90s of a high school girl in Baltimore. her ex‑boyfriend was convicted. the host questions whether he did it. there was a lot about a payphone. there was a lot about a Best Buy",
+        "murder of a 90s Baltimore high school girl, ex‑boyfriend convicted, host doubts his guilt",
+        "Baltimore 90s high school girl murder, ex‑boyfriend convicted, host doubts, includes payphone",
+        "host remains uncertain about ex‑boyfriend's guilt in Baltimore 90s high school girl murder",
+        "What podcast investigates a 90s Baltimore high school girl murder with a convicted ex‑boyfriend?"
+      ],
+      "foundByQueries": [],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "10 [reference] Murder of Hae Min Lee (1999)"
+      ],
+      "topCandidates": [
+        "Best Buy sorry for 'Serial' tweet about 15-year-old murder  (queries 0)",
+        "Serial Host Sarah Koenig Says She Set Out To Report, Not Exonerate : NPR  (queries 1)",
+        "Murder of Hae Min Lee (1999) — solved · Baltimore, Maryland  (queries 2,1,4)",
+        "Christopher Rather Convicted Of Ex-Girlfriend's Murder, Leaving Body On High School Bleachers - CBS Baltimore  (queries 3,1)",
+        "Act One - This American Life  (queries 4)",
+        "'Serial' Podcast Raising New Doubts On Woodlawn High School Murder Case From 1999 - CBS Baltimore  (queries 0,1)",
+        "Adnan Syed: The Murder Of Hae Min Lee | ipl.org  (queries 2)",
+        "GUILTY | Ex-boyfriend convicted of murder after woman's body found on H.S. bleachers  (queries 3,1)"
+      ],
+      "groupsCol": "15>4",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Murder of Hae Min Lee (1999) (12 pages): all results describe the 1999 murder of Hae Min Lee and the related Serial/Adnan Syed case"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 74
+    },
+    {
+      "name": "carr-article#1",
+      "stage": "ranked #4",
+      "rank": 4,
+      "status": "probable",
+      "role": "itself",
+      "queriesFound": 2,
+      "queriesRun": 5,
+      "queries": [
+        "article a writer couldn't concentrate on long books anymore because of the internet. the article ends with a scene from a space movie where a computer begs not to be shut down. the article brings up Nietzsche",
+        "writer couldn't concentrate on long books because of the internet article",
+        "writer couldn't concentrate on long books because of the internet Nietzsche article",
+        "writer can't focus on books because of internet, computer begs not shut down article",
+        "What article is about a writer who couldn't concentrate on long books because of the internet and ends with a space movie scene where a computer begs not to be shut down?"
+      ],
+      "foundByQueries": [
+        "writer couldn't concentrate on long books because of the internet article",
+        "writer can't focus on books because of internet, computer begs not shut down article"
+      ],
+      "link": "other",
+      "score": 6,
+      "returnedUrl": "https://en.wikipedia.org/wiki/Is_Google_Making_Us_Stupid%3F",
+      "topSubjects": [
+        "6.5 [itself] How Online Overload Harms Your Writing Career - Productive Writers",
+        "6.5 [itself] Is the novel beyond saving? - Salon.com",
+        "6 [itself] The Internet and Procrastination",
+        "6 [itself] Is Google Making Us Stupid?"
+      ],
+      "topCandidates": [
+        "How Online Overload Harms Your Writing Career - Productive Writers  (queries 0,2,1,3)",
+        "Is Google Making Us Stupid?  (queries 1)",
+        "Is the novel beyond saving? - Salon.com  (queries 3,4)",
+        "Why Nobody Can Read Anymore (And It's Not Just Your Phone)  (queries 0)",
+        "Friedrich Nietzsche’s guide to better online living - The Boston Globe  (queries 2,0)",
+        "Books special: Can intelligent literature survive in the digital age? | The Independent | The Independent  (queries 3)",
+        "The Internet and Procrastination - Writer Beware  (queries 4)",
+        "Does Length Matter?  (queries 1)"
+      ],
+      "groupsCol": "15>14",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "The Internet and Procrastination (2 pages): identical title and snippet; same article published on two sites"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 60
+    },
+    {
+      "name": "carr-article#2",
+      "stage": "grouped, not ranked",
+      "rank": null,
+      "status": "probable",
+      "role": null,
+      "queriesFound": 2,
+      "queriesRun": 5,
+      "queries": [
+        "article a writer couldn't concentrate on long books anymore because of the internet. the article ends with a scene from a space movie where a computer begs not to be shut down. the article mentions Nietzsche",
+        "writer couldn't concentrate on long books because of the internet article",
+        "writer can't focus on books because of internet, computer begs not shut down article",
+        "writer distracted by internet, ends with computer begging not shut down article",
+        "What article is about a writer who can't concentrate on books because of the internet and ends with a space movie scene where a computer begs not to be shut down?"
+      ],
+      "foundByQueries": [
+        "writer couldn't concentrate on long books because of the internet article",
+        "writer can't focus on books because of internet, computer begs not shut down article"
+      ],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [
+        "6.5 [itself] How Online Overload Harms Your Writing Career - Productive Writers",
+        "4 [itself] Friedrich Nietzsche’s guide to better online living - The Boston Globe"
+      ],
+      "topCandidates": [
+        "How Online Overload Harms Your Writing Career - Productive Writers  (queries 0,1,2)",
+        "Is Google Making Us Stupid?  (queries 1)",
+        "Is the novel beyond saving? - Salon.com  (queries 2,4)",
+        "Craft: Just in Time for Nanowrimo, There’s Help For Distracted Writers, If You Make it Through This Article by Donna Talarico | Hippocampus Magazine  (queries 3)",
+        "Why Nobody Can Read Anymore (And It's Not Just Your Phone)  (queries 0)",
+        "Books special: Can intelligent literature survive in the digital age? | The Independent | The Independent  (queries 2)",
+        "Creativity vs. Distraction: 13 Tips for Writers in the Age of the Internet - Helping Writers Become Authors  (queries 3,4)",
+        "Friedrich Nietzsche’s guide to better online living - The Boston Globe  (queries 0)"
+      ],
+      "groupsCol": "15>14",
+      "grouperReturned": 1,
+      "mergedGroups": [
+        "Is Google Making Us Stupid? (2 pages): both refer to the same essay (title appears in Wikipedia page title and Independent article snippet)"
+      ],
+      "learned": [],
+      "followUp": null,
+      "seconds": 95
+    },
+    {
+      "name": "carr-article#3",
+      "stage": "grouped, not ranked",
+      "rank": null,
+      "status": "not_found",
+      "role": null,
+      "queriesFound": 2,
+      "queriesRun": 5,
+      "queries": [
+        "article he couldn't concentrate on long books anymore because of the internet. it ended with a scene from a space movie where a computer begs not to be shut down. it brought up Nietzsche. it mentioned a typewriter",
+        "couldn't concentrate on long books because of internet article",
+        "internet prevents concentration on long books, computer begs not shut down scene article",
+        "internet stops focus on long books, ends with computer pleading not shut down article",
+        "What article ends with a computer begging not to be shut down?"
+      ],
+      "foundByQueries": [
+        "internet prevents concentration on long books, computer begs not shut down scene article",
+        "internet stops focus on long books, ends with computer pleading not shut down article"
+      ],
+      "link": "-",
+      "score": null,
+      "returnedUrl": null,
+      "topSubjects": [],
+      "topCandidates": [
+        "Return of Nietzsche’s Typewriter | Several, Four, Many  (queries 0)",
+        "Why do some children who were avid readers at a young age lose the ability to concentrate long enough to focus on a book and have no motivation to read as adults? Is there a way to overcome this? - Quora  (queries 1)",
+        "1.6. Review of What the Internet Is Doing to Our Brains: The Shallows, by Nicholas Carr | I'd Rather Be Writing - Tom Johnson  (queries 2,3)",
+        "Can I Just Unplug My Computer to Shut It Down? - Ask Leo!  (queries 4)",
+        "How typing transformed Nietzsche’s consciousness - Big Think  (queries 0)",
+        "How to Expand Your Attention Span | T.Z. Barry  (queries 1)",
+        "3 Disadvantages of Internet Use: How It Undermines Our Brains - Shortform Books  (queries 2)",
+        "Oberlin Alumni Magazine :: Spring 2006  (queries 3)"
+      ],
+      "groupsCol": "15>13",
+      "grouperReturned": 2,
+      "mergedGroups": [
+        "How typing transformed Nietzsche’s consciousness (2 pages): identical title on two sites indicating the same article",
+        "Review of What the Internet Is Doing to Our Brains: The Shallows (2 pages): identical title and slug show same review posted on different sites"
+      ],
+      "learned": [],
+      "followUp": "Do you recall the name of the magazine that published the article?",
+      "seconds": 90
+    },
+    {
+      "name": "movie#1",
+      "stage": "ERROR",
+      "error": "PLAN failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198118, Requested 3764. Please try again in 13m33.024s. Need more tokens? Upgrade to Dev Tier today at https://console",
+      "seconds": 63
+    },
+    {
+      "name": "movie#2",
+      "stage": "ERROR",
+      "error": "EXTRACT failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197909, Requested 3648. Please try again in 11m12.624s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+      "seconds": 60
+    },
+    {
+      "name": "movie#3",
+      "stage": "ERROR",
+      "error": "EXTRACT failed: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m20carf7e8bbh13vb6q3scdh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197699, Requested 3371. Please try again in 7m42.239999999s. Need more tokens? Upgrade to Dev Tier today at https:/",
+      "seconds": 60
+    }
+  ]
+}

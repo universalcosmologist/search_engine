@@ -49,13 +49,16 @@ const CASES = [
 ];
 
 // ---------- Arguments ----------
+// Examples:  node harness.ts --only suez --verbose
+//            node harness.ts --only carr-article,serial --repeat 3 --label "temp 0"
 const args = process.argv.slice(2);
 const flag = (name: string): string | null => {
   const i = args.indexOf(`--${name}`);
   return i === -1 ? null : (args[i + 1] ?? '');
 };
-const verbose = args.includes('--verbose');
-const details = args.includes('--details');
+const verbose = args.includes('--verbose');   // show the pipeline's own logs
+const details = args.includes('--details');   // show ranked subjects and grouper work for every case
+const dump = args.includes('--dump');         // print each raw findContent result (debugging)
 const only = flag('only')?.split(',').map(s => s.trim().toLowerCase());
 const repeat = Math.max(1, Number(flag('repeat') ?? 1));
 const pauseSec = Number(flag('pause') ?? 30);   // pause between cases, for Groq's per-minute token limit
@@ -64,13 +67,13 @@ const label = flag('label') ?? '';
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 const text = (p: { title: string; url: string }) => `${p.title} ${p.url}`;
 
-// Silence the pipeline's logs, but keep retry and rescue messages visible
+// Silence the pipeline's logs, but keep retry, rescue and grouping-summary messages visible
 async function quiet<T>(fn: () => Promise<T>): Promise<T> {
   if (verbose) return fn();
   const realLog = console.log;
   console.log = (...a: any[]) => {
     const s = a.map(String).join(' ');
-    if (/SALVAGED|Retrying|too long to wait|could not parse|still fails/i.test(s)) realLog('\n   ' + s);
+    if (/SALVAGED|Retrying|too long to wait|could not parse|still fails|\[GROUP\]/i.test(s)) realLog('\n   ' + s);
   };
   try {
     return await fn();
@@ -81,8 +84,10 @@ async function quiet<T>(fn: () => Promise<T>): Promise<T> {
 
 // ---------- Where did the right answer end up? ----------
 function evaluate(c: (typeof CASES)[number], out: any) {
-  console.log("checking if out is alright or not");
-  console.log(out);
+  if (dump) {
+    console.log('\nRAW RESULT:');
+    console.log(out);
+  }
   const t = out.trace;
   const re = c.match;
 
@@ -109,7 +114,14 @@ function evaluate(c: (typeof CASES)[number], out: any) {
     link = c.goodLink.test(rep) ? 'ok' : poolHits.some((p: any) => c.goodLink!.test(p.url)) ? 'other+' : 'other';
   }
 
-    return {
+  // Grouper: pages -> subjects. "15>15!" means nothing merged across 8+ pages, a likely grouper failure.
+  const groups = t.groups ?? [];
+  const mergedGroups = groups.filter((x: any) => x.size > 1);
+  const groupsCol = t.groups
+    ? `${t.candidates.length}>${groups.length}${mergedGroups.length === 0 && t.candidates.length >= 8 ? '!' : ''}`
+    : '-';
+
+  return {
     stage,
     rank,
     status: out.status,
@@ -123,6 +135,9 @@ function evaluate(c: (typeof CASES)[number], out: any) {
     returnedUrl: rank ? out.top[idx].url : null,
     topSubjects: out.top.map((e: any) => `${e.score} [${e.role}] ${e.subject}${e.capReason ? `   (capped: ${e.capReason})` : ''}`),
     topCandidates: t.candidates.slice(0, 8).map((c: any) => `${c.title}  (queries ${c.queries.join(',')})`),
+    groupsCol,
+    grouperReturned: t.grouperReturned,
+    mergedGroups: mergedGroups.map((g: any) => `${g.subject} (${g.size} pages): ${g.reason}`),
     learned: out.learned ?? [],
     followUp: out.followUpQuestion ?? null,
   };
@@ -152,15 +167,16 @@ for (let i = 0; i < jobs.length; i++) {
 
 // ---------- Report ----------
 const pad = (v: any, n: number) => String(v ?? '-').padEnd(n);
-console.log('\n' + pad('case', 16) + pad('result', 24) + pad('status', 11) + pad('rank', 6) + pad('queries', 9) + pad('link', 8) + pad('score', 7) + 'sec');
-console.log('-'.repeat(87));
+const LINE = 96;
+console.log('\n' + pad('case', 16) + pad('result', 24) + pad('status', 11) + pad('rank', 6) + pad('queries', 9) + pad('groups', 9) + pad('link', 8) + pad('score', 7) + 'sec');
+console.log('-'.repeat(LINE));
 for (const r of rows) {
   const q = r.queriesRun ? `${r.queriesFound}/${r.queriesRun}` : '-';
-  console.log(pad(r.name, 16) + pad(r.stage, 24) + pad(r.status, 11) + pad(r.rank, 6) + pad(q, 9) + pad(r.link, 8) + pad(r.score, 7) + (r.seconds ?? '-'));
+  console.log(pad(r.name, 16) + pad(r.stage, 24) + pad(r.status, 11) + pad(r.rank, 6) + pad(q, 9) + pad(r.groupsCol, 9) + pad(r.link, 8) + pad(r.score, 7) + (r.seconds ?? '-'));
 }
 
 const n = rows.length;
-console.log('-'.repeat(87));
+console.log('-'.repeat(LINE));
 console.log(
   `answered (rank 1, not abstained): ${rows.filter(r => r.rank === 1 && r.status !== 'not_found').length}/${n}   ` +
   `rank 1: ${rows.filter(r => r.rank === 1).length}/${n}   ` +
@@ -171,6 +187,9 @@ console.log(
 // The worst outcome: confident but wrong
 const confidentWrong = rows.filter(r => r.stage !== 'ERROR' && r.rank !== 1 && r.status && r.status !== 'not_found');
 console.log(`confident but wrong: ${confidentWrong.length}/${n}${confidentWrong.length ? '  (' + confidentWrong.map(r => r.name).join(', ') + ')' : ''}`);
+// Possible grouper failures: 8+ pages and nothing merged
+const grouperSuspect = rows.filter(r => typeof r.groupsCol === 'string' && r.groupsCol.endsWith('!'));
+if (grouperSuspect.length) console.log(`grouper merged nothing: ${grouperSuspect.map(r => r.name).join(', ')}`);
 
 for (const r of rows.filter(r => r.error)) console.log(`\n${r.name}: ${r.error}`);
 
@@ -180,6 +199,11 @@ for (const r of rows.filter(r => r.topSubjects && (details || failed(r)))) {
   console.log(`\n${r.name} — ${r.status}, what the judge ranked:`);
   r.topSubjects.forEach((s: string) => console.log('   ' + s));
   if (r.foundByQueries?.length) console.log('   answer found by: ' + r.foundByQueries.join('  |  '));
+
+  if (r.grouperReturned !== undefined) {
+    console.log(`   grouper returned ${r.grouperReturned} groups; ${r.mergedGroups.length} merged subjects:`);
+    r.mergedGroups.forEach((m: string) => console.log('     ' + m));
+  }
 
   if (failed(r)) {   // always shown for failures, even without --details
     console.log('   queries run:');

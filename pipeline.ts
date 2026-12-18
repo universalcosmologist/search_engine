@@ -192,6 +192,8 @@ export const findContent = async (userMemory: string) => {
       pool: unique.map(u => ({ title: u.title, url: u.url, queries: [...u.foundBy] })),
       candidates: candidates.map(c => ({ title: c.title, url: c.url, queries: c.foundBy })),
       setAside: setAside.map(s => ({ title: s.title, url: s.url, queries: s.foundBy })),
+      groups: groups.map(g => ({ subject: g.subject, size: g.members.length, reason: g.reason })),
+      grouperReturned: (grouping.groups ?? grouping.merges ?? []).length,
     },
   }
 };
